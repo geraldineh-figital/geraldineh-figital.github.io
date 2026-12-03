@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitectura · Geraldine Horñachek</title>
+<meta name="description" content="Proyectos de arquitectura de Geraldine Horñachek: Estudio Marq y Estudio AD, del estudio de mercado a la aprobación municipal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22'%3E%3Ccircle cx='11' cy='11' r='10' fill='%23b9472a'/%3E%3Ccircle cx='23' cy='11' r='10' fill='%231b1638'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.ahero{background:var(--ter);color:var(--cal);padding:84px 0 96px;position:relative;overflow:hidden}
+.ahero .planet{position:absolute;right:-180px;top:50%;transform:translateY(-50%);width:620px;height:620px;pointer-events:none}
+.ahero .wrap{position:relative;z-index:1}
+.ahero .back{font-weight:600;font-size:16px}
+.ahero h1{font-size:clamp(52px,8vw,104px);margin:22px 0 20px}
+.ahero p{font-size:21px;max-width:40ch;color:#fbe9dc}
+
+.bridge{padding:90px 0 40px}
+.bridge h2{font-size:clamp(32px,4vw,46px);max-width:20ch;margin-bottom:30px}
+.map{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--anil);max-width:900px}
+.map div{padding:16px 0;border-bottom:1px solid var(--linea);font-size:17.5px}
+.map div:nth-child(odd){padding-right:24px;font-weight:600}
+.map div:nth-child(even){color:var(--anil-2);padding-left:24px;border-left:2px solid var(--ocre)}
+.map .h{font-weight:600;color:var(--ter)!important;font-size:15px}
+
+.studio{padding:70px 0 40px}
+.studio-head{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:start;margin-bottom:44px}
+.studio-head h2{font-size:clamp(38px,4.8vw,60px)}
+.studio-head .role{color:var(--ter);font-weight:600;margin-top:10px}
+.studio-head ul{padding-left:20px;font-size:17.5px;color:var(--anil-2)}
+.studio-head li+li{margin-top:8px}
+
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 32px}
+.proj figure{position:relative;background:var(--cal-2);aspect-ratio:3/2;overflow:hidden;border:2px solid var(--anil)}
+.proj figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+.proj a:hover figure img{transform:scale(1.04)}
+.proj a{text-decoration:none}
+.proj h3{font-size:28px;margin-top:18px}
+.proj .facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--ter);font-weight:600;margin-top:6px}
+.proj p{font-size:16.5px;color:var(--anil-2);margin-top:8px;max-width:52ch}
+.proj .src{display:inline-block;margin-top:10px;font-size:15px;font-weight:600;text-decoration:underline}
+
+.feature{margin-top:20px;padding:70px 0 80px;background:var(--cal-2)}
+.feature .grid{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.feature h3{font-size:clamp(32px,4vw,46px)}
+.feature .facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--ter);font-weight:600;margin:10px 0 18px}
+.feature p{font-size:17.5px;color:var(--anil-2)}
+.feature p+p{margin-top:12px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border:2px solid var(--anil)}
+.mosaic .w{grid-column:1/-1}
+.studio.ad{padding-top:90px}
+.note{font-size:15px;color:var(--anil-2);margin-top:26px;max-width:70ch}
+.next{padding:80px 0;text-align:left}
+.next p{font-size:20px;max-width:46ch;margin-bottom:20px}
+
+@media(max-width:900px){
+  .studio-head,.feature .grid,.pgrid{grid-template-columns:1fr}
+  .ahero .planet{opacity:.35;right:-300px}
+  .map{grid-template-columns:1fr}
+  .map div:nth-child(even){padding-left:16px}
+  .map .h:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#b9472a"/><circle cx="23" cy="11" r="10" fill="#1b1638"/><path d="M17 3.5a10 10 0 0 1 0 15a10 10 0 0 1 0-15z" fill="#e3a12f"/></svg>Geraldine Horñachek</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav">
+      <a href="./" aria-current="page">Arquitectura</a>
+      <a href="../ux/">UX/UI</a>
+      <a href="../#figital">Figital</a>
+      <a href="../#arte">Arte</a>
+      <a href="../#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="ahero">
+  <svg class="planet" viewBox="0 0 620 620" aria-hidden="true">
+    <defs><clipPath id="pc"><circle cx="310" cy="310" r="300"/></clipPath></defs>
+    <g clip-path="url(#pc)">
+      <rect width="620" height="620" fill="#a63e24"/>
+      <g stroke="#fbf3e4" stroke-opacity=".14" stroke-width="2"><path d="M0 100H620M0 180H620M0 260H620M0 340H620M0 420H620M0 500H620M120 0V620M220 0V620"/></g>
+      <rect x="110" y="110" width="170" height="180" fill="#d94f7c"/>
+      <circle cx="250" cy="140" r="36" fill="#e3a12f"/>
+      <path d="M80 620V520H160V460H240V400H320V620Z" fill="#f6e6c8"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <a class="back" href="../">Volver al universo</a>
+    <h1>Arquitectura</h1>
+    <p>Más de diez años de proyectos: del estudio de mercado y la normativa a la documentación y la aprobación municipal. Ahí aprendí a diseñar pensando en cómo las personas usan un lugar.</p>
+  </div>
+</section>
+
+<section class="bridge">
+  <div class="wrap">
+    <h2>Lo que hacía en arquitectura, dicho en lenguaje de producto</h2>
+    <div class="map" role="table" aria-label="Equivalencias entre arquitectura y diseño de producto">
+      <div class="h" role="columnheader">En arquitectura</div><div class="h" role="columnheader">En diseño digital</div>
+      <div role="cell">Estudios de mercado y del cliente final</div><div role="cell">Investigación de usuarios</div>
+      <div role="cell">Producto inmobiliario viable para el negocio</div><div role="cell">Diseño de producto</div>
+      <div role="cell">Propuestas iteradas con el cliente hasta validar</div><div role="cell">Prototipado e iteración</div>
+      <div role="cell">Coordinación de asesores, clientes y organismos</div><div role="cell">Gestión de stakeholders</div>
+      <div role="cell">Documentación técnica para obra y permisos</div><div role="cell">Handoff al equipo de desarrollo</div>
+      <div role="cell">Estándares BIM y componentes reutilizables</div><div role="cell">Design System</div>
+    </div>
+  </div>
+</section>
+
+<section class="studio" id="marq">
+  <div class="wrap">
+    <div class="studio-head">
+      <div>
+        <h2>Estudio Marq</h2>
+        <p class="role">Jefa del área de proyectos · 2021–2026 · Resistencia, Chaco</p>
+      </div>
+      <ul>
+        <li>Lideré el área de proyectos y acompañé cada desarrollo inmobiliario desde la idea hasta la aprobación municipal.</li>
+        <li>Diseñé el producto a partir de estudios de mercado y planes de negocio, con cálculo de rentabilidad.</li>
+        <li>Analicé la viabilidad normativa de cada terreno y desarrollé propuestas ajustadas a esos parámetros.</li>
+        <li>Coordiné a los asesores técnicos y fui el contacto principal con los clientes durante todo el proceso.</li>
+      </ul>
+    </div>
+    <div class="pgrid">
+      <article class="proj">
+        <a href="https://estudiomarq.com.ar/torre-natalini/" target="_blank" rel="noopener">
+          <figure><img src="https://estudiomarq.com.ar/wp-content/uploads/2024/07/contacto-04-1.webp" alt="Torre Natalini, render" loading="lazy"></figure>
+          <h3>Torre Natalini</h3>
+        </a>
+        <div class="facts"><span>2024</span><span>Torre residencial</span><span>10.172 m²</span></div>
+        <p>Una torre de viviendas pensada para los nuevos modos de habitar, con calidad constructiva y arquitectura contemporánea.</p>
+      </article>
+      <article class="proj">
+        <a href="https://estudiomarq.com.ar/torre-nbch/" target="_blank" rel="noopener">
+          <figure><img src="https://estudiomarq.com.ar/wp-content/uploads/2024/08/torre-nbch-proyecto.webp" alt="Torre NBCH, render" loading="lazy"></figure>
+          <h3>Torre NBCH</h3>
+        </a>
+        <div class="facts"><span>2021</span><span>Viviendas y oficinas</span><span>9.248 m²</span></div>
+        <p>Torre de usos mixtos y perímetro libre para la mutual del personal del Nuevo Banco del Chaco, en el centro de Resistencia.</p>
+      </article>
+      <article class="proj">
+        <a href="https://estudiomarq.com.ar/ax-sarmiento/" target="_blank" rel="noopener">
+          <figure><img src="https://estudiomarq.com.ar/wp-content/uploads/2024/07/axion-proyecto.webp" alt="Estación de servicio AX Sarmiento, render" loading="lazy"></figure>
+          <h3>AX Sarmiento</h3>
+        </a>
+        <div class="facts"><span>2024</span><span>Comercial</span><span>486 m²</span></div>
+        <p>Estación de servicio con tienda: un espacio comercial de alto tránsito, donde el recorrido y la atención tienen que resolverse rápido.</p>
+      </article>
+      <article class="proj">
+        <a href="https://estudiomarq.com.ar/gym-crossfit/" target="_blank" rel="noopener">
+          <figure><img src="https://estudiomarq.com.ar/wp-content/uploads/2024/07/gym-crossfit-proyecto.webp" alt="Gimnasio de crossfit, render" loading="lazy"></figure>
+          <h3>Gym Crossfit</h3>
+        </a>
+        <div class="facts"><span>2024</span><span>Equipamiento deportivo</span><span>660 m²</span></div>
+        <p>Un gimnasio con espacios funcionales y atractivos para entrenar en grupo.</p>
+      </article>
+    </div>
+    <p class="note">Imágenes y datos de <a href="https://estudiomarq.com.ar/proyectos/" target="_blank" rel="noopener">estudiomarq.com.ar</a>, donde están todos los proyectos del estudio.</p>
+  </div>
+</section>
+
+<section class="studio ad" id="estudio-ad">
+  <div class="wrap">
+    <div class="studio-head">
+      <div>
+        <h2>Estudio AD</h2>
+        <p class="role">Arquitecta del equipo de proyectos · 2015–2021</p>
+      </div>
+      <ul>
+        <li>Diseño en el área de proyectos, asistencia a la dirección de obra y planificación de desarrollos inmobiliarios.</li>
+        <li>Relevamiento, modelado 3D, renders y piezas audiovisuales para presentar las propuestas.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="feature">
+    <div class="wrap grid">
+      <div>
+        <h3>Desarrollo Barrio Argentino</h3>
+        <div class="facts"><span>2019–2021</span><span>Fontana, Chaco</span><span>Comercial, institucional y residencial</span></div>
+        <p>Un conjunto con locales comerciales, viviendas e instituciones en el acceso a Fontana, que reutiliza los galpones de la ex fábrica Fibranor.</p>
+        <p>Una calle interna ordena el conjunto y el sector comercial se recorre a pie, con veredas amplias, lugares para estar, verde y gastronomía. La idea: un lugar de encuentro para el barrio, no solo un lugar de paso.</p>
+      </div>
+      <div class="mosaic">
+        <img class="w" src="img/barrio-3.jpg" alt="Barrio Argentino: vista aérea del conjunto" loading="lazy">
+        <img src="img/barrio-1.jpg" alt="Barrio Argentino: frente comercial" loading="lazy">
+        <img src="img/barrio-2.jpg" alt="Barrio Argentino: supermercado" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:60px">
+    <div class="pgrid">
+      <article class="proj">
+        <figure><img src="img/dallas-1.jpg" alt="Complejo de concesionarias Dallas Motors, render" loading="lazy"></figure>
+        <h3>Complejo de concesionarias Dallas Motors</h3>
+        <div class="facts"><span>2017–2021</span><span>Resistencia</span><span>Comercial</span></div>
+        <p>Cuatro concesionarias con salones de venta y taller, locales para alquilar, un edificio administrativo y, en el centro, un espacio de recreación con bares y juegos.</p>
+      </article>
+      <article class="proj">
+        <figure><img src="img/sepelios.jpg" alt="Edificio de Sepelios Previsora del Paraná, render" loading="lazy" style="object-position:center 30%"></figure>
+        <h3>Edificio de Sepelios Previsora del Paraná</h3>
+        <div class="facts"><span>2015</span><span>Corrientes</span><span>Certificación LEED</span></div>
+        <p>Siete niveles con salas velatorias, cafetería, columbario y terraza jardín. Mi primera tarea fue cumplir los requisitos de la certificación LEED Plata, con la consultora GF Estudio Grinberg.</p>
+      </article>
+      <article class="proj">
+        <figure><img src="img/oficinas.jpg" alt="Edificio de oficinas y departamentos, render" loading="lazy"></figure>
+        <h3>Edificio de oficinas y departamentos</h3>
+        <div class="facts"><span>2019–2021</span><span>Resistencia</span><span>1.690 m²</span></div>
+        <p>Edificio entre medianeras con oficinas de empresa, salas de capacitación y departamentos para el propietario.</p>
+      </article>
+      <article class="proj">
+        <figure><img src="img/cementerio-1.jpg" alt="Remodelación del cementerio Parque del Recuerdo, render" loading="lazy"></figure>
+        <h3>Remodelación Parque del Recuerdo</h3>
+        <div class="facts"><span>2019</span><span>Corrientes</span><span>Remodelación</span></div>
+        <p>Reorganización de espacios, conexiones e ingresos. Colaboré en el relevamiento, el modelado 3D y las imágenes y videos de la propuesta.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="next">
+  <div class="wrap">
+    <p>Este es el mundo del espacio físico. El otro es el de las pantallas.</p>
+    <a class="btn" href="../ux/">Ver casos de UX/UI</a>
+  </div>
+</section>
+</main>
+
+<footer class="site" id="contacto">
+  <div class="wrap">
+    <h2>¿Hablamos?</h2>
+    <p>Vivo en Resistencia, Chaco. Busco trabajo remoto o híbrido y estoy disponible para mudarme a CABA.</p>
+    <div class="links">
+      <a href="mailto:geraldine.h13@gmail.com">geraldine.h13@gmail.com</a>
+      <a href="https://www.linkedin.com/in/geraldine-hor%C3%B1achek-a61420151/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="../">Volver al universo</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});})();
+</script>
+</body>
+</html>
