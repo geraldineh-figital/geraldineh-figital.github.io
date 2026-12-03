@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geraldine Horñachek · Arquitectura, UX/UI y diseño figital</title>
+<meta name="description" content="Geraldine Horñachek: arquitecta y diseñadora UX/UI. Espacio físico y experiencia digital, y lo figital donde se encuentran.">
+<meta property="og:title" content="Geraldine Horñachek · Arquitectura + UX/UI = Figital">
+<meta property="og:description" content="Diseño espacios y pantallas, y lo que pasa cuando se encuentran.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22'%3E%3Ccircle cx='11' cy='11' r='10' fill='%23b9472a'/%3E%3Ccircle cx='23' cy='11' r='10' fill='%231b1638'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* HERO: el sistema planetario */
+.hero{padding:56px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:5fr 7fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(40px,5.2vw,68px);font-weight:600;max-width:12ch}
+.hero .who{font-size:18px;font-weight:600;color:var(--ter);margin-bottom:18px}
+.hero .lead{font-size:20px;color:var(--anil-2);margin-top:22px;max-width:36ch}
+.doors{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.doors a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:16px;padding:8px 14px;border:2px solid var(--anil);background:var(--cal)}
+.doors a:hover{background:var(--anil);color:var(--cal)}
+.doors i{width:12px;height:12px;border-radius:50%;flex:none}
+.cosmos svg{width:100%;height:auto;overflow:visible}
+.cosmos text{font-family:"Fraunces",serif;pointer-events:none}
+.pl{cursor:pointer}
+.pl .ring{opacity:0;transition:opacity .3s}
+.pl:hover .ring,.pl:focus-visible .ring{opacity:1}
+.pl:focus{outline:none}
+.pA{animation:inA 1.5s cubic-bezier(.2,.9,.3,1) both}
+.pB{animation:inB 1.5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes inA{from{transform:translateX(-90px);opacity:0}}
+@keyframes inB{from{transform:translateX(90px);opacity:0}}
+.lens{animation:lensIn 1s cubic-bezier(.2,.9,.3,1) 1.2s both;transform-box:fill-box;transform-origin:center}
+@keyframes lensIn{from{opacity:0;transform:scale(.4)}}
+.orbits{animation:fade 1.2s ease 1.9s both}
+@keyframes fade{from{opacity:0}}
+.luz{animation:luz 12s ease-in-out infinite alternate}
+@keyframes luz{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+.cursor{animation:cur 7s ease-in-out infinite}
+@keyframes cur{0%,100%{transform:translate(0,0)}35%{transform:translate(-60px,40px)}65%{transform:translate(20px,95px)}}
+
+/* FIGITAL */
+.figital{background:var(--anil);color:var(--cal);padding:110px 0 120px;position:relative;overflow:hidden}
+.figital .intro{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:start}
+.figital h2{font-size:clamp(40px,5vw,64px)}
+.figital h2 span{display:block;color:var(--ocre)}
+.figital .intro p{font-size:20px;color:#e9dfd0;max-width:44ch}
+.figital .intro p+p{margin-top:16px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px;border-top:2px solid rgba(251,243,228,.25)}
+.tri div{padding:30px 28px 0 0}
+.tri div+div{padding-left:28px;border-left:2px solid rgba(251,243,228,.25)}
+.tri svg{width:76px;height:46px;margin-bottom:16px}
+.tri h3{font-size:28px;margin-bottom:8px}
+.tri p{font-size:17px;color:#e9dfd0}
+
+/* DOS MUNDOS */
+.worlds{display:grid;grid-template-columns:1fr 1fr}
+.world{padding:90px 56px 96px;position:relative;overflow:hidden;color:var(--cal)}
+.world.arq{background:var(--ter)}
+.world.ux{background:var(--rosa);color:var(--anil)}
+.world::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;bottom:-150px;right:-90px;background:rgba(27,22,56,.14)}
+.world.arq::after{background:var(--rosa);opacity:.55;right:auto;left:-120px}
+.world>*{position:relative;z-index:1}
+.world h2{font-size:clamp(38px,4.4vw,56px);margin-bottom:24px}
+.world ul{list-style:none;margin-bottom:34px;max-width:42ch}
+.world li{padding:12px 0;border-top:1px solid rgba(251,243,228,.35);font-size:17.5px}
+.world.ux li{border-top-color:rgba(27,22,56,.25)}
+.world li b{font-family:"Fraunces";font-size:20px;font-weight:600}
+
+/* ARTE */
+.arte{padding:100px 0 110px;background:var(--cal-2)}
+.arte .head{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:end;margin-bottom:46px}
+.arte h2{font-size:clamp(38px,4.6vw,58px)}
+.arte .head p{font-size:18.5px;color:var(--anil-2);max-width:48ch}
+.gal{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.2fr;grid-template-rows:240px 240px;gap:14px}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .g1{grid-row:span 2}
+.gal .g4{grid-row:span 2}
+.gal .g5{grid-column:2/4}
+.arte .more{margin-top:30px;font-weight:600}
+
+/* FORMACIÓN */
+.form{padding:100px 0 110px}
+.form h2{font-size:clamp(38px,4.6vw,58px);margin-bottom:12px}
+.form .sub{font-size:18.5px;color:var(--anil-2);max-width:56ch;margin-bottom:50px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px 64px}
+.fgroup h3{font-size:24px;display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--anil)}
+.fgroup h3 i{width:14px;height:14px;border-radius:50%;flex:none}
+.fgroup ul{list-style:none}
+.fgroup li{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--linea);font-size:17px}
+.fgroup li span{color:var(--anil-2);font-size:15.5px;display:block}
+.fgroup li em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ter);font-weight:600;font-size:15.5px;white-space:nowrap}
+.fgroup li a{font-weight:600;color:var(--rosa-d)}
+
+@media(max-width:900px){
+  .hero .wrap,.figital .intro,.arte .head{grid-template-columns:1fr}
+  .cosmos{order:-1;margin:0 -6px;overflow:hidden;padding:10px 0}
+  .tri,.worlds,.fgrid{grid-template-columns:1fr}
+  .tri div,.tri div+div{padding:26px 0 0;border-left:0}
+  .world{padding:70px 22px 76px}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:200px}
+  .gal .g1,.gal .g4{grid-row:span 2}.gal .g5{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#b9472a"/><circle cx="23" cy="11" r="10" fill="#1b1638"/><path d="M17 3.5a10 10 0 0 1 0 15a10 10 0 0 1 0-15z" fill="#e3a12f"/></svg>Geraldine Horñachek</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav">
+      <a href="arquitectura/">Arquitectura</a>
+      <a href="ux/">UX/UI</a>
+      <a href="#figital">Figital</a>
+      <a href="#arte">Arte</a>
+      <a href="#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="who">Arquitecta y diseñadora UX/UI</p>
+      <h1>Diseño espacios y pantallas, y lo que pasa cuando se encuentran.</h1>
+      <p class="lead">Más de diez años proyectando arquitectura y una formación completa en UX/UI. Tocá un planeta para entrar a cada mundo, o mirá hacia dónde voy.</p>
+      <div class="doors">
+        <a href="arquitectura/"><i style="background:var(--ter)"></i>Arquitectura</a>
+        <a href="ux/"><i style="background:var(--anil)"></i>UX/UI</a>
+        <a href="#figital"><i style="background:var(--ocre)"></i>Figital</a>
+        <a href="#arte"><i style="background:var(--rosa)"></i>Arte</a>
+        <a href="#formacion"><i style="background:var(--verde)"></i>Formación</a>
+      </div>
+    </div>
+
+    <div class="cosmos">
+      <svg id="cosmos" viewBox="0 0 760 620" role="group" aria-label="Dos planetas que se cruzan: Arquitectura y UX/UI. En la intersección, Figital.">
+        <defs>
+          <clipPath id="cA"><circle cx="290" cy="310" r="215"/></clipPath>
+          <clipPath id="cB"><circle cx="470" cy="310" r="215"/></clipPath>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#fbf3e4" opacity=".22"/></pattern>
+          <pattern id="rayas" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="16" height="16" fill="#e3a12f"/><rect width="5" height="16" fill="#d94f7c" opacity=".35"/></pattern>
+          <path id="orb1" d="M60,310 a320,104 0 1,0 640,0 a320,104 0 1,0 -640,0"/>
+          <path id="orb2" d="M110,310 a270,228 0 1,1 540,0 a270,228 0 1,1 -540,0"/>
+        </defs>
+
+        <!-- órbitas (detrás) -->
+        <g class="orbits" fill="none" stroke="#1b1638" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="3 7">
+          <use href="#orb1" transform="rotate(-14 380 310)"/>
+          <use href="#orb2" transform="rotate(18 380 310)"/>
+        </g>
+
+        <!-- Planeta Arquitectura -->
+        <a class="pl pA" href="arquitectura/" aria-label="Arquitectura: espacio físico">
+          <circle class="ring" cx="290" cy="310" r="229" fill="none" stroke="#b9472a" stroke-width="2" stroke-dasharray="6 6"/>
+          <g clip-path="url(#cA)">
+            <rect x="60" y="80" width="460" height="460" fill="#b9472a"/>
+            <g stroke="#fbf3e4" stroke-opacity=".18" stroke-width="1.5">
+              <path d="M60 140H520M60 200H520M60 260H520M60 320H520M60 380H520M60 440H520M60 500H520"/>
+              <path d="M130 80V540M200 80V540"/>
+            </g>
+            <rect x="112" y="138" width="118" height="128" fill="#d94f7c"/>
+            <rect x="150" y="176" width="118" height="128" fill="#1b1638" opacity=".14"/>
+            <circle cx="214" cy="164" r="24" fill="#e3a12f"/>
+            <path d="M100 540V480H150V445H200V410H250V540Z" fill="#f6e6c8"/>
+            <polygon class="luz" points="160,80 300,80 120,540 -20,540" fill="#1b1638" opacity=".12"/>
+          </g>
+          <text x="164" y="330" text-anchor="middle" font-size="28" font-weight="600" fill="#fbf3e4">Arquitectura</text>
+        </a>
+
+        <!-- Planeta UX/UI -->
+        <a class="pl pB" href="ux/" aria-label="UX/UI: experiencia digital">
+          <circle class="ring" cx="470" cy="310" r="229" fill="none" stroke="#1b1638" stroke-width="2" stroke-dasharray="6 6"/>
+          <g clip-path="url(#cB)">
+            <rect x="240" y="80" width="460" height="460" fill="#1b1638"/>
+            <rect x="240" y="80" width="460" height="460" fill="url(#dots)"/>
+            <rect x="540" y="150" width="118" height="14" rx="7" fill="#fbf3e4" opacity=".85"/>
+            <rect x="540" y="176" width="78" height="10" rx="5" fill="#fbf3e4" opacity=".4"/>
+            <rect x="530" y="206" width="148" height="84" rx="12" fill="none" stroke="#fbf3e4" stroke-opacity=".55" stroke-width="2"/>
+            <rect x="546" y="222" width="40" height="40" rx="20" fill="#d94f7c"/>
+            <rect x="598" y="228" width="62" height="10" rx="5" fill="#fbf3e4" opacity=".55"/>
+            <rect x="598" y="248" width="44" height="10" rx="5" fill="#fbf3e4" opacity=".3"/>
+            <rect x="530" y="420" width="148" height="40" rx="20" fill="#e3a12f"/>
+            <g class="cursor"><path d="M628 300l0 34 9-9 7 15 7-3-7-15 13 0z" fill="#fbf3e4"/></g>
+          </g>
+          <text x="598" y="372" text-anchor="middle" font-size="32" font-weight="600" fill="#fbf3e4">UX/UI</text>
+        </a>
+
+        <!-- Intersección: Figital -->
+        <a class="pl" href="#figital" aria-label="Figital: hacia dónde voy">
+          <g class="lens">
+            <g clip-path="url(#cA)"><circle cx="470" cy="310" r="215" fill="url(#rayas)"/></g>
+            <text x="380" y="318" text-anchor="middle" font-size="40" font-style="italic" font-weight="500" fill="#1b1638">Figital</text>
+            <text x="380" y="346" text-anchor="middle" font-size="15" fill="#1b1638" font-family="Work Sans, sans-serif">físico + digital</text>
+          </g>
+        </a>
+
+        <!-- Satélites -->
+        <g class="orbits">
+          <g transform="rotate(-14 380 310)">
+            <g><animateMotion dur="46s" repeatCount="indefinite" rotate="0" begin="-7s"><mpath href="#orb1"/></animateMotion>
+              <a href="#arte" aria-label="Arte" class="sat"><g transform="rotate(14)"><circle r="24" fill="#d94f7c"/><text x="34" y="7" font-size="20" font-weight="600" fill="#1b1638">Arte</text></g></a>
+            </g>
+          </g>
+          <g transform="rotate(18 380 310)">
+            <g><animateMotion dur="64s" repeatCount="indefinite" rotate="0" begin="-38s"><mpath href="#orb2"/></animateMotion>
+              <a href="#formacion" aria-label="Gestión cultural, en Formación" class="sat"><g transform="rotate(-18)"><rect x="-16" y="-16" width="32" height="32" fill="#3f7d3a"/><text x="26" y="7" font-size="20" font-weight="600" fill="#1b1638">Gestión cultural</text></g></a>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="figital" id="figital">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Hacia dónde voy: <span>lo figital</span></h2>
+      <div>
+        <p>En el mundo se le dice <i>phygital</i>: el punto en el que el espacio físico y el digital dejan de ser dos experiencias separadas. Una tienda donde la pantalla acompaña el recorrido. Una interfaz pensada para usarse de pie, con gente alrededor y en un lugar concreto.</p>
+        <p>Vengo de diseñar los lugares y estoy aprendiendo a diseñar las pantallas. Quiero trabajar donde las dos cosas se diseñan juntas.</p>
+      </div>
+    </div>
+    <div class="tri">
+      <div>
+        <svg viewBox="0 0 76 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="#b9472a"/><circle cx="53" cy="23" r="21" fill="none" stroke="#fbf3e4" stroke-opacity=".4" stroke-width="2"/></svg>
+        <h3>Espacio</h3>
+        <p>Cómo se recorre, se habita y se percibe un lugar. Lo aprendí en más de diez años de proyectos de arquitectura.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 76 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="#fbf3e4" stroke-opacity=".4" stroke-width="2"/><circle cx="53" cy="23" r="21" fill="#d94f7c"/></svg>
+        <h3>Interfaz</h3>
+        <p>Cómo se entiende y se usa una pantalla. Lo aprendí en mi formación y en proyectos de UX/UI.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 76 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="#fbf3e4" stroke-opacity=".4" stroke-width="2"/><circle cx="53" cy="23" r="21" fill="none" stroke="#fbf3e4" stroke-opacity=".4" stroke-width="2"/><path d="M38 8.6a21 21 0 0 1 0 28.8a21 21 0 0 1 0-28.8z" fill="#e3a12f"/></svg>
+        <h3>Experiencia</h3>
+        <p>Lo que vive una persona en el cruce de los dos. Es lo que quiero diseñar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="worlds" aria-label="Los dos mundos">
+  <div class="world arq">
+    <h2>Arquitectura</h2>
+    <ul>
+      <li><b>Estudio Marq, 2021–2026.</b> Lideré el área de proyectos, de la idea a la aprobación municipal.</li>
+      <li><b>Producto inmobiliario.</b> Diseño a partir de estudios de mercado, normativa y rentabilidad.</li>
+      <li><b>Espacios comerciales.</b> Concesionarias, supermercados, estaciones de servicio y locales.</li>
+    </ul>
+    <a class="btn light" href="arquitectura/">Ver proyectos de arquitectura</a>
+  </div>
+  <div class="world ux">
+    <h2>UX/UI</h2>
+    <ul>
+      <li><b>Servisoft.</b> Un software B2B que pasó de 15 a 6 secciones en su salto a la web.</li>
+      <li><b>By Bikes.</b> E-commerce de bicicletas, de Shopify a Tiendanube.</li>
+      <li><b>NBCH.</b> Una app bancaria que una persona jubilada pueda usar sola.</li>
+    </ul>
+    <a class="btn" href="ux/">Ver casos de UX/UI</a>
+  </div>
+</section>
+
+<section class="arte" id="arte">
+  <div class="wrap">
+    <div class="head">
+      <h2>Arte: Geache</h2>
+      <p>Dibujo y pinto desde los cinco años, cuando empecé en un taller de La Tigra. Volví a los pinceles en 2020: formas que se salen de sus límites y contornos desfasados, en un tiempo en que se cerraban muchas fronteras.</p>
+    </div>
+    <div class="gal">
+      <img class="g1" src="img/art-1.jpg" alt="Pintura: dos rostros de línea continua sobre manchas de color" loading="lazy">
+      <img src="img/art-circ.jpg" alt="Pintura circular: figura sentada entre hojas" loading="lazy">
+      <img src="img/art-5.jpg" alt="Pintura: rostros enfrentados sobre fondo azul oscuro" loading="lazy">
+      <img class="g4" src="img/art-2.jpg" alt="Pintura: rostro de perfil y hojas, obra Frontera" loading="lazy">
+      <img class="g5" src="img/art-pano.jpg" alt="Pintura apaisada: flores y formas orgánicas" loading="lazy">
+    </div>
+    <p class="more"><a href="https://www.instagram.com/geache.art/" target="_blank" rel="noopener">Ver más obras en Instagram (@geache.art)</a></p>
+  </div>
+</section>
+
+<section class="form" id="formacion">
+  <div class="wrap">
+    <h2>Formación</h2>
+    <p class="sub">Arquitectura, diseño digital, gestión cultural y métodos ágiles: lo que fui sumando para trabajar entre mundos.</p>
+    <div class="fgrid">
+      <div class="fgroup">
+        <h3><i style="background:var(--ter)"></i>Arquitectura y ciudad</h3>
+        <ul>
+          <li><div>Arquitecta<span>Universidad Nacional del Nordeste · promedio 8,83</span></div><em>2010–2016</em></li>
+          <li><div>Posgrado en Desarrollo de Proyectos Inmobiliarios<span>Universidad de Buenos Aires</span></div><em>2024</em></li>
+          <li><div>BIM Modeler ISO 19650, niveles 1 a 3 · Revit<span>MillerCo</span></div><em>2024</em></li>
+          <li><div>Archviz L2 · visualización con 3ds Max<span>Autodesk</span></div><em>2018</em></li>
+          <li><div>Maestro Mayor de Obras<span>E.E.T. N.° 22, Presidencia Roque Sáenz Peña</span></div><em>2009</em></li>
+        </ul>
+      </div>
+      <div class="fgroup">
+        <h3><i style="background:var(--anil)"></i>Diseño UX/UI</h3>
+        <ul>
+          <li><div>Diseño UX/UI y UX/UI Avanzado<span>Coderhouse</span></div><em>2022–2023</em></li>
+          <li><div>Curso de UI<span>Coderhouse</span></div><em>2023</em></li>
+          <li><div>Carrera de UX Writing<span>Coderhouse</span></div><em>2024</em></li>
+          <li><div>Codo a Codo 4.0 · Diseño UX-UI<span>Gobierno de la Ciudad de Buenos Aires · 208 h</span></div><em>2022</em></li>
+          <li><div>Introducción a la programación (HTML y CSS)<span>Informatorio Chaco</span></div><em>2024</em></li>
+        </ul>
+      </div>
+      <div class="fgroup" id="gestion-cultural">
+        <h3><i style="background:var(--verde)"></i>Gestión cultural</h3>
+        <ul>
+          <li><div>Posgrado Cultura y ciudades: políticas culturales para la transformación urbana<span>FLACSO Argentina · <a href="https://flacso.org.ar/wp-content/uploads/2019/01/FLACSO-Cultura-y-ciudades-hacia-nuevas-formas-de-habitar-lo-comun.pdf" target="_blank" rel="noopener">Ver la publicación (PDF)</a></span></div><em>2021–2022</em></li>
+          <li><div>Posgrado en Gestión cultural: proyectos, comunidades y transformación social<span>Facultad de Ciencias Económicas, UNC</span></div><em>2021</em></li>
+        </ul>
+      </div>
+      <div class="fgroup">
+        <h3><i style="background:var(--ocre)"></i>Métodos ágiles e investigación</h3>
+        <ul>
+          <li><div>Scrum Grand Master<span>Centro de e-Learning UTN FRBA</span></div><em>2026</em></li>
+          <li><div>Adscripta en la Unidad Pedagógica C (5.° año)<span>Universidad Nacional del Nordeste</span></div><em>2015–2021</em></li>
+          <li><div>Becaria de investigación: aportes de la acupuntura urbana a la gestión ambiental de ciudades<span>Secretaría de Ciencia y Técnica, UNNE</span></div><em>2015</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site" id="contacto">
+  <div class="wrap">
+    <h2>¿Hablamos?</h2>
+    <p>Vivo en Resistencia, Chaco. Busco trabajo remoto o híbrido y estoy disponible para mudarme a CABA.</p>
+    <div class="links">
+      <a href="mailto:geraldine.h13@gmail.com">geraldine.h13@gmail.com</a>
+      <a href="https://www.linkedin.com/in/geraldine-hor%C3%B1achek-a61420151/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/geache.art/" target="_blank" rel="noopener">Instagram de arte</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
+  b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded',false)}});
+  var svg=document.getElementById('cosmos');
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches&&svg.pauseAnimations){svg.pauseAnimations()}
+  /* las órbitas se frenan mientras el puntero está sobre un satélite, para poder tocarlo */
+  document.querySelectorAll('.sat').forEach(function(s){
+    s.addEventListener('mouseenter',function(){svg.pauseAnimations&&svg.pauseAnimations()});
+    s.addEventListener('mouseleave',function(){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)svg.unpauseAnimations&&svg.unpauseAnimations()});
+  });
+})();
+</script>
+</body>
+</html>
