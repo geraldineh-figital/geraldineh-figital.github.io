@@ -69,17 +69,24 @@
 .world.ux li{border-top-color:rgba(27,22,56,.25)}
 .world li b{font-family:"Fraunces";font-size:20px;font-weight:600}
 
-/* ARTE */
+/* POR GUSTO */
 .arte{padding:100px 0 110px;background:var(--cal-2)}
 .arte .head{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:end;margin-bottom:46px}
 .arte h2{font-size:clamp(38px,4.6vw,58px)}
 .arte .head p{font-size:18.5px;color:var(--anil-2);max-width:48ch}
-.gal{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.2fr;grid-template-rows:240px 240px;gap:14px}
-.gal img{width:100%;height:100%;object-fit:cover}
-.gal .g1{grid-row:span 2}
-.gal .g4{grid-row:span 2}
-.gal .g5{grid-column:2/4}
-.arte .more{margin-top:30px;font-weight:600}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.exp figure{position:relative;border:2px solid var(--anil);background:var(--anil);overflow:hidden}
+.exp figure img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+.exp figure:hover img{transform:scale(1.03)}
+.exp h3,.art h3{font-size:28px;margin-top:18px}
+.exp .when{color:var(--ter);font-weight:600;font-size:15px;margin:4px 0 8px}
+.exp p{font-size:17px;color:var(--anil-2);max-width:52ch}
+.art{display:grid;grid-template-columns:4fr 8fr;gap:40px;align-items:start;margin-top:70px;padding-top:40px;border-top:2px solid var(--anil)}
+.art h3{margin-top:0}
+.art p{font-size:17px;color:var(--anil-2);margin-top:10px}
+.art .more{font-weight:600;color:var(--anil)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
 
 /* FORMACIÓN */
 .form{padding:100px 0 110px}
@@ -95,13 +102,12 @@
 .fgroup li a{font-weight:600;color:var(--rosa-d)}
 
 @media(max-width:900px){
-  .hero .wrap,.figital .intro,.arte .head{grid-template-columns:1fr}
+  .hero .wrap,.figital .intro,.arte .head,.exp,.art{grid-template-columns:1fr}
   .cosmos{order:-1;margin:0 -6px;overflow:hidden;padding:10px 0}
   .tri,.worlds,.fgrid{grid-template-columns:1fr}
   .tri div,.tri div+div{padding:26px 0 0;border-left:0}
   .world{padding:70px 22px 76px}
-  .gal{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:200px}
-  .gal .g1,.gal .g4{grid-row:span 2}.gal .g5{grid-column:1/-1}
+  .gal{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -115,7 +121,7 @@
       <a href="arquitectura/">Arquitectura</a>
       <a href="ux/">UX/UI</a>
       <a href="#figital">Figital</a>
-      <a href="#arte">Arte</a>
+      <a href="#por-gusto">Experiencias</a>
       <a href="#formacion">Formación</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -133,7 +139,7 @@
         <a href="arquitectura/"><i style="background:var(--ter)"></i>Arquitectura</a>
         <a href="ux/"><i style="background:var(--anil)"></i>UX/UI</a>
         <a href="#figital"><i style="background:var(--ocre)"></i>Figital</a>
-        <a href="#arte"><i style="background:var(--rosa)"></i>Arte</a>
+        <a href="#por-gusto"><i style="background:var(--rosa)"></i>Experiencias</a>
         <a href="#formacion"><i style="background:var(--verde)"></i>Formación</a>
       </div>
     </div>
@@ -204,7 +210,7 @@
         <g class="orbits">
           <g transform="rotate(-14 380 310)">
             <g><animateMotion dur="46s" repeatCount="indefinite" rotate="0" begin="-7s"><mpath href="#orb1"/></animateMotion>
-              <a href="#arte" aria-label="Arte" class="sat"><g transform="rotate(14)"><circle r="24" fill="#d94f7c"/><text x="34" y="7" font-size="20" font-weight="600" fill="#1b1638">Arte</text></g></a>
+              <a href="#por-gusto" aria-label="Experiencias y arte" class="sat"><g transform="rotate(14)"><circle r="24" fill="#d94f7c"/><text x="34" y="7" font-size="20" font-weight="600" fill="#1b1638">Experiencias</text></g></a>
             </g>
           </g>
           <g transform="rotate(18 380 310)">
@@ -268,20 +274,39 @@
   </div>
 </section>
 
-<section class="arte" id="arte">
+<section class="arte" id="por-gusto">
   <div class="wrap">
     <div class="head">
-      <h2>Arte: Geache</h2>
-      <p>Dibujo y pinto desde los cinco años, cuando empecé en un taller de La Tigra. Volví a los pinceles en 2020: formas que se salen de sus límites y contornos desfasados, en un tiempo en que se cerraban muchas fronteras.</p>
+      <h2>Lo que creo por gusto</h2>
+      <p>Fuera del trabajo también diseño experiencias: viajes y encuentros para mis amigos, con su web, sus piezas impresas y su historia. Y pinto.</p>
     </div>
-    <div class="gal">
-      <img class="g1" src="img/art-1.jpg" alt="Pintura: dos rostros de línea continua sobre manchas de color" loading="lazy">
-      <img src="img/art-circ.jpg" alt="Pintura circular: figura sentada entre hojas" loading="lazy">
-      <img src="img/art-5.jpg" alt="Pintura: rostros enfrentados sobre fondo azul oscuro" loading="lazy">
-      <img class="g4" src="img/art-2.jpg" alt="Pintura: rostro de perfil y hojas, obra Frontera" loading="lazy">
-      <img class="g5" src="img/art-pano.jpg" alt="Pintura apaisada: flores y formas orgánicas" loading="lazy">
+    <div class="exp">
+      <article>
+        <figure data-gallery="img/chaquito-1.webp|img/chaquito-2.webp|img/chaquito-3.webp|img/chaquito-4.webp" data-title="Operación Chaquito"><img src="img/chaquito-1.webp" alt="Web de Operación Chaquito: portada" loading="lazy"><span class="count">4 imágenes</span></figure>
+        <h3>Operación Chaquito</h3>
+        <p class="when">Julio de 2026 · Resistencia</p>
+        <p>Un fin de semana largo para que mis amigos de Buenos Aires conocieran el Chaco durante la Bienal de Escultura. Armé la web de la misión, con vuelos, presupuesto y agenda, y un álbum de figuritas con los chipás de la región.</p>
+      </article>
+      <article>
+        <figure data-gallery="img/felu-1.webp|img/felu-2.webp" data-title="Felu World"><img src="img/felu-1.webp" alt="Web de Felu World: portada" loading="lazy"><span class="count">2 imágenes</span></figure>
+        <h3>Felu World</h3>
+        <p class="when">Diciembre de 2026 · Belén de Escobar</p>
+        <p>La bienvenida para una amiga que llega de Madrid. La invitación es una web donde cada persona arma su personaje con una foto y confirma su lugar; las fotos forman la galería del reino.</p>
+      </article>
     </div>
-    <p class="more"><a href="https://www.instagram.com/geache.art/" target="_blank" rel="noopener">Ver más obras en Instagram (@geache.art)</a></p>
+    <div class="art">
+      <div class="art-text">
+        <h3>Geache, pintura</h3>
+        <p>Pinto desde chica y firmo como Geache: retratos de línea continua y manchas de color que se salen del borde.</p>
+        <p class="more"><a href="https://www.instagram.com/geache.art/" target="_blank" rel="noopener">Ver más obras en Instagram (@geache.art)</a></p>
+      </div>
+      <div class="gal" data-gallery="img/art-1.jpg|img/art-circ.jpg|img/art-5.jpg|img/art-2.jpg|img/art-pano.jpg" data-title="Geache, pintura">
+        <img src="img/art-1.jpg" alt="Pintura: dos rostros de línea continua sobre manchas de color" loading="lazy">
+        <img src="img/art-circ.jpg" alt="Pintura circular: figura sentada entre hojas" loading="lazy">
+        <img src="img/art-5.jpg" alt="Pintura: rostros enfrentados sobre fondo azul oscuro" loading="lazy">
+        <img src="img/art-2.jpg" alt="Pintura: rostro de perfil y hojas" loading="lazy">
+      </div>
+    </div>
   </div>
 </section>
 
@@ -332,8 +357,7 @@
 
 <footer class="site" id="contacto">
   <div class="wrap">
-    <h2>¿Hablamos?</h2>
-    <p>Vivo en Resistencia, Chaco. Busco trabajo remoto o híbrido y estoy disponible para mudarme a CABA.</p>
+    <h2>Contacto</h2>
     <div class="links">
       <a href="mailto:geraldine.h13@gmail.com">geraldine.h13@gmail.com</a>
       <a href="https://www.linkedin.com/in/geraldine-hor%C3%B1achek-a61420151/" target="_blank" rel="noopener">LinkedIn</a>
@@ -342,6 +366,7 @@
   </div>
 </footer>
 
+<script src="assets/gallery.js"></script>
 <script>
 (function(){
   var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
