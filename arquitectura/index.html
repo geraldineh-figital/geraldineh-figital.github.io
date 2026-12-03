@@ -32,15 +32,17 @@
 .studio-head ul{padding-left:20px;font-size:17.5px;color:var(--anil-2)}
 .studio-head li+li{margin-top:8px}
 
-.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 32px}
-.proj figure{position:relative;background:var(--cal-2);aspect-ratio:3/2;overflow:hidden;border:2px solid var(--anil)}
-.proj figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.9,.3,1)}
-.proj a:hover figure img{transform:scale(1.04)}
+.pgrid{columns:3 300px;column-gap:32px}
+.pgrid .proj{break-inside:avoid;margin-bottom:46px}
+.group{font-size:26px;margin:20px 0 22px;padding-bottom:10px;border-bottom:2px solid var(--anil)}
+.proj figure{position:relative;background:var(--cal-2);overflow:hidden;border:2px solid var(--anil)}
+.proj figure img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+.proj figure:hover img{transform:scale(1.03)}
 .proj a{text-decoration:none}
 .proj h3{font-size:28px;margin-top:18px}
 .proj .facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--ter);font-weight:600;margin-top:6px}
 .proj p{font-size:16.5px;color:var(--anil-2);margin-top:8px;max-width:52ch}
-.proj .src{display:inline-block;margin-top:10px;font-size:15px;font-weight:600;text-decoration:underline}
+.proj .src{display:inline-block;margin-top:10px;font-size:15px;font-weight:600;text-decoration:underline;color:var(--ter)}
 
 .feature{margin-top:20px;padding:70px 0 80px;background:var(--cal-2)}
 .feature .grid{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
@@ -49,7 +51,7 @@
 .feature p{font-size:17.5px;color:var(--anil-2)}
 .feature p+p{margin-top:12px}
 .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mosaic img{width:100%;height:100%;object-fit:cover;border:2px solid var(--anil)}
+.mosaic{position:relative}.mosaic img{width:100%;height:100%;object-fit:cover;border:2px solid var(--anil)}
 .mosaic .w{grid-column:1/-1}
 .studio.ad{padding-top:90px}
 .note{font-size:15px;color:var(--anil-2);margin-top:26px;max-width:70ch}
@@ -57,7 +59,7 @@
 .next p{font-size:20px;max-width:46ch;margin-bottom:20px}
 
 @media(max-width:900px){
-  .studio-head,.feature .grid,.pgrid{grid-template-columns:1fr}
+  .studio-head,.feature .grid{grid-template-columns:1fr}
   .ahero .planet{opacity:.35;right:-300px}
   .map{grid-template-columns:1fr}
   .map div:nth-child(even){padding-left:16px}
@@ -75,7 +77,7 @@
       <a href="./" aria-current="page">Arquitectura</a>
       <a href="../ux/">UX/UI</a>
       <a href="../#figital">Figital</a>
-      <a href="../#arte">Arte</a>
+      <a href="../#por-gusto">Experiencias</a>
       <a href="../#formacion">Formación</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -130,41 +132,85 @@
         <li>Coordiné a los asesores técnicos y fui el contacto principal con los clientes durante todo el proceso.</li>
       </ul>
     </div>
+    <h3 class="group">Edificios en altura</h3>
     <div class="pgrid">
-      <article class="proj">
-        <a href="https://estudiomarq.com.ar/torre-natalini/" target="_blank" rel="noopener">
-          <figure><img src="https://estudiomarq.com.ar/wp-content/uploads/2024/07/contacto-04-1.webp" alt="Torre Natalini, render" loading="lazy"></figure>
-          <h3>Torre Natalini</h3>
-        </a>
+      <article class="proj ">
+        <figure data-gallery="img/marq/natalini-1.webp|img/marq/natalini-2.webp|img/marq/natalini-3.webp|img/marq/natalini-4.webp" data-title="Torre Natalini"><img src="img/marq/natalini-1.webp" alt="Torre Natalini" loading="lazy"><span class="count">4 imágenes</span></figure>
+        <h3>Torre Natalini</h3>
         <div class="facts"><span>2024</span><span>Torre residencial</span><span>10.172 m²</span></div>
-        <p>Una torre de viviendas pensada para los nuevos modos de habitar, con calidad constructiva y arquitectura contemporánea.</p>
+        <p>Una torre de viviendas pensada para los nuevos modos de habitar, con espacios comunes de hall y terraza.</p><a class="src" href="https://estudiomarq.com.ar/torre-natalini/" target="_blank" rel="noopener">Ver en estudiomarq.com.ar</a>
       </article>
-      <article class="proj">
-        <a href="https://estudiomarq.com.ar/torre-nbch/" target="_blank" rel="noopener">
-          <figure><img src="https://estudiomarq.com.ar/wp-content/uploads/2024/08/torre-nbch-proyecto.webp" alt="Torre NBCH, render" loading="lazy"></figure>
-          <h3>Torre NBCH</h3>
-        </a>
-        <div class="facts"><span>2021</span><span>Viviendas y oficinas</span><span>9.248 m²</span></div>
-        <p>Torre de usos mixtos y perímetro libre para la mutual del personal del Nuevo Banco del Chaco, en el centro de Resistencia.</p>
-      </article>
-      <article class="proj">
-        <a href="https://estudiomarq.com.ar/ax-sarmiento/" target="_blank" rel="noopener">
-          <figure><img src="https://estudiomarq.com.ar/wp-content/uploads/2024/07/axion-proyecto.webp" alt="Estación de servicio AX Sarmiento, render" loading="lazy"></figure>
-          <h3>AX Sarmiento</h3>
-        </a>
-        <div class="facts"><span>2024</span><span>Comercial</span><span>486 m²</span></div>
-        <p>Estación de servicio con tienda: un espacio comercial de alto tránsito, donde el recorrido y la atención tienen que resolverse rápido.</p>
-      </article>
-      <article class="proj">
-        <a href="https://estudiomarq.com.ar/gym-crossfit/" target="_blank" rel="noopener">
-          <figure><img src="https://estudiomarq.com.ar/wp-content/uploads/2024/07/gym-crossfit-proyecto.webp" alt="Gimnasio de crossfit, render" loading="lazy"></figure>
-          <h3>Gym Crossfit</h3>
-        </a>
-        <div class="facts"><span>2024</span><span>Equipamiento deportivo</span><span>660 m²</span></div>
-        <p>Un gimnasio con espacios funcionales y atractivos para entrenar en grupo.</p>
+      <article class="proj ">
+        <figure data-gallery="img/marq/solanas-1.webp|img/marq/solanas-2.webp" data-title="Edificio Solanas"><img src="img/marq/solanas-1.webp" alt="Edificio Solanas" loading="lazy"><span class="count">2 imágenes</span></figure>
+        <h3>Edificio Solanas</h3>
+        <div class="facts"><span>2020</span><span>Residencial</span><span>8.129 m²</span></div>
+        <p>Edificio de viviendas en el centro de Resistencia.</p><a class="src" href="https://estudiomarq.com.ar/solanas/" target="_blank" rel="noopener">Ver en estudiomarq.com.ar</a>
       </article>
     </div>
-    <p class="note">Imágenes y datos de <a href="https://estudiomarq.com.ar/proyectos/" target="_blank" rel="noopener">estudiomarq.com.ar</a>, donde están todos los proyectos del estudio.</p>
+    <h3 class="group">Espacios comerciales</h3>
+    <div class="pgrid">
+      <article class="proj ">
+        <figure data-gallery="img/marq/ax-1.webp|img/marq/ax-2.webp|img/marq/ax-3.webp|img/marq/ax-4.webp|img/marq/ax-5.webp|img/marq/ax-6.webp|img/marq/ax-7.webp|img/marq/ax-8.webp" data-title="Estaciones de servicio AX"><img src="img/marq/ax-1.webp" alt="Estaciones de servicio AX" loading="lazy"><span class="count">8 imágenes</span></figure>
+        <h3>Estaciones de servicio AX</h3>
+        <div class="facts"><span>2024</span><span>AX Ruta 11 · AX Malvinas · AX Sarmiento</span><span>490 a 884 m²</span></div>
+        <p>Tres estaciones con tienda: espacios de alto tránsito donde el recorrido, la señalética y la atención tienen que resolverse en segundos.</p><a class="src" href="https://estudiomarq.com.ar/ax-ruta11/" target="_blank" rel="noopener">Ver en estudiomarq.com.ar</a>
+      </article>
+      <article class="proj ">
+        <figure data-gallery="img/marq/cet-1.webp|img/marq/cet-2.webp|img/marq/cet-3.webp|img/marq/cet-4.webp" data-title="CET"><img src="img/marq/cet-1.webp" alt="CET" loading="lazy"><span class="count">4 imágenes</span></figure>
+        <h3>CET</h3>
+        <div class="facts"><span>2024</span><span>Comercial</span><span>Diseño integral</span></div>
+        <p>Diseño integral de un edificio comercial con espacios cien por ciento funcionales.</p><a class="src" href="https://estudiomarq.com.ar/cet/" target="_blank" rel="noopener">Ver en estudiomarq.com.ar</a>
+      </article>
+      <article class="proj ">
+        <figure data-gallery="img/marq/gym-1.webp|img/marq/gym-2.webp|img/marq/gym-3.webp" data-title="Gym Crossfit"><img src="img/marq/gym-1.webp" alt="Gym Crossfit" loading="lazy"><span class="count">3 imágenes</span></figure>
+        <h3>Gym Crossfit</h3>
+        <div class="facts"><span>2024</span><span>Equipamiento deportivo</span><span>660 m²</span></div>
+        <p>Un gimnasio para entrenar en grupo, con espacios funcionales y atractivos.</p><a class="src" href="https://estudiomarq.com.ar/gym-crossfit/" target="_blank" rel="noopener">Ver en estudiomarq.com.ar</a>
+      </article>
+    </div>
+    <h3 class="group">Barrios y loteos</h3>
+    <div class="pgrid">
+      <article class="proj ">
+        <figure data-gallery="img/marq/pueblomio-1.webp|img/marq/pueblomio-2.webp|img/marq/pueblomio-3.webp" data-title="Pueblo Mío"><img src="img/marq/pueblomio-1.webp" alt="Pueblo Mío" loading="lazy"><span class="count">3 imágenes</span></figure>
+        <h3>Pueblo Mío</h3>
+        <div class="facts"><span>Loteo residencial</span><span>228 lotes</span><span>A 10 minutos de Resistencia</span></div>
+        <p>Un barrio para familias jóvenes, organizado alrededor de una laguna y del paisaje natural.</p><a class="src" href="https://estudiomarq.com.ar/pueblo-mio/" target="_blank" rel="noopener">Ver en estudiomarq.com.ar</a>
+      </article>
+      <article class="proj ">
+        <figure data-gallery="img/marq/brisas-1.webp|img/marq/brisas-2.webp" data-title="Brisas del Norte"><img src="img/marq/brisas-1.webp" alt="Brisas del Norte" loading="lazy"><span class="count">2 imágenes</span></figure>
+        <h3>Brisas del Norte</h3>
+        <div class="facts"><span>Loteo residencial</span><span>77 lotes</span><span>Laguna con muelle</span></div>
+        <p>Lotes de grandes dimensiones, siete de ellos con costa a una laguna parquizada.</p><a class="src" href="https://estudiomarq.com.ar/brisas-del-norte/" target="_blank" rel="noopener">Ver en estudiomarq.com.ar</a>
+      </article>
+      <article class="proj ">
+        <figure data-gallery="img/marq/arboledas-1.webp|img/marq/arboledas-2.webp|img/marq/arboledas-3.webp|img/marq/arboledas-4.webp|img/marq/arboledas-5.webp" data-title="Arboledas"><img src="img/marq/arboledas-1.webp" alt="Arboledas" loading="lazy"><span class="count">5 imágenes</span></figure>
+        <h3>Arboledas</h3>
+        <div class="facts"><span>Gran, Parque y Portal Arboledas</span><span>Loteos residenciales</span></div>
+        <p>Tres barrios entre árboles nativos, con calles consolidadas y servicios.</p><a class="src" href="https://estudiomarq.com.ar/gran-arboledas/" target="_blank" rel="noopener">Ver en estudiomarq.com.ar</a>
+      </article>
+    </div>
+    <h3 class="group">Viviendas</h3>
+    <div class="pgrid">
+      <article class="proj ">
+        <figure data-gallery="img/marq/casa-bdn-1.webp|img/marq/casa-bdn-2.webp|img/marq/casa-bdn-3.webp" data-title="Casa BDN"><img src="img/marq/casa-bdn-1.webp" alt="Casa BDN" loading="lazy"><span class="count">3 imágenes</span></figure>
+        <h3>Casa BDN</h3>
+        <div class="facts"><span>2021</span><span>Brisas del Norte</span><span>270 m²</span></div>
+        <p>Una casa pensada para la sustentabilidad y el confort.</p><a class="src" href="https://estudiomarq.com.ar/casa-bdn/" target="_blank" rel="noopener">Ver en estudiomarq.com.ar</a>
+      </article>
+      <article class="proj ">
+        <figure data-gallery="img/marq/casa-fo-1.webp|img/marq/casa-fo-2.webp|img/marq/casa-fo-3.webp" data-title="Casa FO"><img src="img/marq/casa-fo-1.webp" alt="Casa FO" loading="lazy"><span class="count">3 imágenes</span></figure>
+        <h3>Casa FO</h3>
+        <div class="facts"><span>2021</span><span>Resistencia</span><span>270 m²</span></div>
+        <p>Una vivienda pensada desde el diseño y el equilibrio.</p><a class="src" href="https://estudiomarq.com.ar/casa-fo/" target="_blank" rel="noopener">Ver en estudiomarq.com.ar</a>
+      </article>
+      <article class="proj ">
+        <figure data-gallery="img/marq/casa-dh-1.webp|img/marq/casa-dh-2.webp|img/marq/casa-dh-3.webp" data-title="Casa DH"><img src="img/marq/casa-dh-1.webp" alt="Casa DH" loading="lazy"><span class="count">3 imágenes</span></figure>
+        <h3>Casa DH</h3>
+        <div class="facts"><span>2022</span><span>Portal Arboledas</span><span>264,75 m²</span></div>
+        <p>Una casa para disfrutar de la naturaleza sin perder las comodidades del buen diseño.</p><a class="src" href="https://estudiomarq.com.ar/casa-dh/" target="_blank" rel="noopener">Ver en estudiomarq.com.ar</a>
+      </article>
+    </div>
+    <p class="note">Imágenes y datos de los proyectos: <a href="https://estudiomarq.com.ar/proyectos/" target="_blank" rel="noopener">estudiomarq.com.ar</a>. Tocá una imagen para verla completa.</p>
   </div>
 </section>
 
@@ -189,7 +235,7 @@
         <p>Un conjunto con locales comerciales, viviendas e instituciones en el acceso a Fontana, que reutiliza los galpones de la ex fábrica Fibranor.</p>
         <p>Una calle interna ordena el conjunto y el sector comercial se recorre a pie, con veredas amplias, lugares para estar, verde y gastronomía. La idea: un lugar de encuentro para el barrio, no solo un lugar de paso.</p>
       </div>
-      <div class="mosaic">
+      <div class="mosaic" data-gallery="img/barrio-3.jpg|img/barrio-1.jpg|img/barrio-2.jpg|img/barrio-4.jpg" data-title="Desarrollo Barrio Argentino">
         <img class="w" src="img/barrio-3.jpg" alt="Barrio Argentino: vista aérea del conjunto" loading="lazy">
         <img src="img/barrio-1.jpg" alt="Barrio Argentino: frente comercial" loading="lazy">
         <img src="img/barrio-2.jpg" alt="Barrio Argentino: supermercado" loading="lazy">
@@ -199,25 +245,25 @@
   <div class="wrap" style="margin-top:60px">
     <div class="pgrid">
       <article class="proj">
-        <figure><img src="img/dallas-1.jpg" alt="Complejo de concesionarias Dallas Motors, render" loading="lazy"></figure>
+        <figure data-gallery="img/dallas-1.jpg|img/dallas-2.jpg|img/dallas-pano.jpg" data-title="Complejo de concesionarias Dallas Motors"><span class="count">3 imágenes</span><img src="img/dallas-1.jpg" alt="Complejo de concesionarias Dallas Motors, render" loading="lazy"></figure>
         <h3>Complejo de concesionarias Dallas Motors</h3>
         <div class="facts"><span>2017–2021</span><span>Resistencia</span><span>Comercial</span></div>
         <p>Cuatro concesionarias con salones de venta y taller, locales para alquilar, un edificio administrativo y, en el centro, un espacio de recreación con bares y juegos.</p>
       </article>
       <article class="proj">
-        <figure><img src="img/sepelios.jpg" alt="Edificio de Sepelios Previsora del Paraná, render" loading="lazy" style="object-position:center 30%"></figure>
+        <figure data-gallery="img/sepelios.jpg" data-title="Edificio de Sepelios Previsora del Paraná"><img src="img/sepelios.jpg" alt="Edificio de Sepelios Previsora del Paraná, render" loading="lazy"></figure>
         <h3>Edificio de Sepelios Previsora del Paraná</h3>
         <div class="facts"><span>2015</span><span>Corrientes</span><span>Certificación LEED</span></div>
         <p>Siete niveles con salas velatorias, cafetería, columbario y terraza jardín. Mi primera tarea fue cumplir los requisitos de la certificación LEED Plata, con la consultora GF Estudio Grinberg.</p>
       </article>
       <article class="proj">
-        <figure><img src="img/oficinas.jpg" alt="Edificio de oficinas y departamentos, render" loading="lazy"></figure>
+        <figure data-gallery="img/oficinas.jpg" data-title="Edificio de oficinas y departamentos"><img src="img/oficinas.jpg" alt="Edificio de oficinas y departamentos, render" loading="lazy"></figure>
         <h3>Edificio de oficinas y departamentos</h3>
         <div class="facts"><span>2019–2021</span><span>Resistencia</span><span>1.690 m²</span></div>
         <p>Edificio entre medianeras con oficinas de empresa, salas de capacitación y departamentos para el propietario.</p>
       </article>
       <article class="proj">
-        <figure><img src="img/cementerio-1.jpg" alt="Remodelación del cementerio Parque del Recuerdo, render" loading="lazy"></figure>
+        <figure data-gallery="img/cementerio-1.jpg|img/cementerio-2.jpg" data-title="Remodelación Parque del Recuerdo"><span class="count">2 imágenes</span><img src="img/cementerio-1.jpg" alt="Remodelación del cementerio Parque del Recuerdo, render" loading="lazy"></figure>
         <h3>Remodelación Parque del Recuerdo</h3>
         <div class="facts"><span>2019</span><span>Corrientes</span><span>Remodelación</span></div>
         <p>Reorganización de espacios, conexiones e ingresos. Colaboré en el relevamiento, el modelado 3D y las imágenes y videos de la propuesta.</p>
@@ -236,8 +282,7 @@
 
 <footer class="site" id="contacto">
   <div class="wrap">
-    <h2>¿Hablamos?</h2>
-    <p>Vivo en Resistencia, Chaco. Busco trabajo remoto o híbrido y estoy disponible para mudarme a CABA.</p>
+    <h2>Contacto</h2>
     <div class="links">
       <a href="mailto:geraldine.h13@gmail.com">geraldine.h13@gmail.com</a>
       <a href="https://www.linkedin.com/in/geraldine-hor%C3%B1achek-a61420151/" target="_blank" rel="noopener">LinkedIn</a>
@@ -245,6 +290,7 @@
     </div>
   </div>
 </footer>
+<script src="../assets/gallery.js"></script>
 <script>
 (function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});})();
 </script>
