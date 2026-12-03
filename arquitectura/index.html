@@ -44,6 +44,16 @@
 .proj p{font-size:16.5px;color:var(--anil-2);margin-top:8px;max-width:52ch}
 .proj .src{display:inline-block;margin-top:10px;font-size:15px;font-weight:600;text-decoration:underline;color:var(--ter)}
 
+.dh{display:grid;grid-template-columns:5fr 7fr;gap:44px;align-items:center;background:var(--anil);color:var(--cal);padding:40px;margin:10px 0 60px}
+.dh h3{font-size:clamp(32px,4vw,46px)}
+.dh .kicker{color:var(--ocre);font-weight:600;font-size:15px;margin-bottom:8px}
+.dh .facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--ocre);font-weight:600;margin:10px 0 16px}
+.dh p{font-size:17px;color:#e9dfd0}
+.dh p+p{margin-top:12px}
+.dh .src{display:inline-block;margin-top:16px;font-weight:600;color:var(--cal)}
+.dh figure{position:relative;border:2px solid var(--cal);overflow:hidden}
+.dh figure img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+.dh figure:hover img{transform:scale(1.03)}
 .feature{margin-top:20px;padding:70px 0 80px;background:var(--cal-2)}
 .feature .grid{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
 .feature h3{font-size:clamp(32px,4vw,46px)}
@@ -59,7 +69,8 @@
 .next p{font-size:20px;max-width:46ch;margin-bottom:20px}
 
 @media(max-width:900px){
-  .studio-head,.feature .grid{grid-template-columns:1fr}
+  .studio-head,.feature .grid,.dh{grid-template-columns:1fr}
+  .dh{padding:24px}
   .ahero .planet{opacity:.35;right:-300px}
   .map{grid-template-columns:1fr}
   .map div:nth-child(even){padding-left:16px}
@@ -131,6 +142,17 @@
         <li>Analicé la viabilidad normativa de cada terreno y desarrollé propuestas ajustadas a esos parámetros.</li>
         <li>Coordiné a los asesores técnicos y fui el contacto principal con los clientes durante todo el proceso.</li>
       </ul>
+    </div>
+    <div class="dh">
+      <div class="dh-text">
+        <p class="kicker">Proyecto destacado</p>
+        <h3>Distrito Horizonte</h3>
+        <div class="facts"><span>Masterplan en cuatro fases</span><span>Resistencia, junto al Parque Ávalos</span></div>
+        <p>Un nuevo centro urbano para Resistencia: torres residenciales, un hub de oficinas y servicios, un mall y, como primera fase, el Hub Horizonte, un club urbano con pádel, fútbol, gastronomía, tiendas y un patio para eventos.</p>
+        <p>Más que un conjunto de edificios, es un lugar pensado para encontrarse, donde se cruzan el deporte, el trabajo, el consumo y la vida de barrio.</p>
+        <a class="src" href="https://www.instagram.com/distritohorizonte/" target="_blank" rel="noopener">Ver Distrito Horizonte en Instagram</a>
+      </div>
+      <figure data-gallery="img/marq/dh-2.webp|img/marq/dh-3.webp|img/marq/dh-4.webp|img/marq/dh-5.webp|img/marq/dh-6.webp|img/marq/dh-7.webp|img/marq/dh-8.webp|img/marq/dh-1.webp|img/marq/dh-9.webp" data-title="Distrito Horizonte"><img src="img/marq/dh-2.webp" alt="Distrito Horizonte: vista aérea del Hub Horizonte con canchas de pádel" loading="lazy"><span class="count">9 imágenes</span></figure>
     </div>
     <h3 class="group">Edificios en altura</h3>
     <div class="pgrid">
