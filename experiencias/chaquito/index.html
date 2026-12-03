@@ -1,0 +1,825 @@
+<img alt="Bienal del Chaco - vista aérea" src=""/><!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Operación Chaquito 🌿</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    *, *::efore, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde: #2D5A27;
+      --verde-claro: #5A9E50;
+      --arena: #F5EDD6;
+      --tierra: #C4783A;
+      --noche: #141410;
+      --humo: #F0EBE0;
+      --texto: #2A2A20;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--arena);
+      color: var(--texto);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 1.5rem 3rem;
+      overflow: hidden;
+      background: var(--noche);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      
+      background-image: url('hero.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      opacity: 0.45;
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(20,20,16,0.2) 0%,
+        rgba(20,20,16,0.1) 30%,
+        rgba(20,20,16,0.75) 70%,
+        rgba(20,20,16,0.97) 100%
+      );
+    }
+
+    .hero-content { position: relative; max-width: 640px; }
+
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--tierra);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(3.2rem, 13vw, 7rem);
+      line-height: 0.92;
+      color: var(--arena);
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 em {
+      display: block;
+      font-style: italic;
+      color: var(--verde-claro);
+    }
+
+    .hero-meta {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 2px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .badge-tierra { background: var(--tierra); color: var(--arena); }
+    .badge-outline { border: 1px solid rgba(245,237,214,0.3); color: rgba(245,237,214,0.65); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.4;
+      animation: nudge 2.4s ease-in-out infinite;
+    }
+    .hero-scroll span { font-size: 0.6rem; letter-spacing: 0.18em; color: var(--arena); text-transform: uppercase; }
+    @keyframes nudge { 0%,100%{transform:translateY(0)} 55%{transform:translateY(5px)} }
+
+    /* ── FOTO STRIP ── */
+    .foto-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 320px;
+    }
+    @media(min-width:600px){ .foto-strip { height: 420px; grid-template-columns: 1.4fr 1fr 1fr; } }
+
+    .foto-panel {
+      position: relative;
+      overflow: hidden;
+      background: var(--noche);
+    }
+    .foto-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.82;
+      transition: opacity 0.4s, transform 0.5s;
+    }
+    .foto-panel:hover img { opacity: 1; transform: scale(1.04); }
+
+    .foto-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0.6rem 0.8rem;
+      background: linear-gradient(transparent, rgba(14,14,10,0.75));
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,237,214,0.75);
+    }
+
+    .foto-panel-wide { grid-column: 1 / 2; }
+    @media(min-width:600px){ .foto-panel-wide { grid-column: 1 / 2; } }
+
+    /* ── SECCIONES ── */
+    section { padding: 3.5rem 1.5rem; max-width: 640px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--tierra);
+      margin-bottom: 0.85rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.65rem, 5vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.1rem;
+      color: var(--noche);
+    }
+
+    p { line-height: 1.72; color: #4A4A3A; font-size: 0.94rem; }
+
+    .divider { border: none; border-top: 1px solid rgba(0,0,0,0.08); }
+
+    /* ── VUELOS ── */
+    .vuelos-grid { display: grid; gap: 0.9rem; margin-top: 1.5rem; }
+
+    .vuelo-card {
+      background: white;
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 6px;
+      padding: 1.15rem 1.2rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .vuelo-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    }
+    .vuelo-card.v-verde::before { background: var(--verde); }
+    .vuelo-card.v-tierra::before { background: var(--tierra); }
+    .vuelo-card.v-azul::before { background: #2563EB; }
+
+    .vuelo-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.65rem; }
+    .vuelo-aerolinea { font-weight:700; font-size:0.93rem; color:var(--noche); }
+    .vuelo-dest { font-size:0.63rem; font-weight:600; letter-spacing:0.09em; text-transform:uppercase; padding:0.2rem 0.5rem; border-radius:2px; background:var(--humo); color:#777; }
+    .vuelo-precio { font-family:'Playfair Display',serif; font-size:1.55rem; font-weight:700; color:var(--noche); }
+    .vuelo-precio-sub { font-size:0.7rem; color:#aaa; }
+    .vuelo-chips { margin-top:0.7rem; padding-top:0.7rem; border-top:1px solid var(--humo); display:flex; flex-wrap:wrap; gap:0.35rem 0.85rem; }
+    .chip { font-size:0.72rem; color:#777; }
+    .warn { margin-top:0.6rem; background:#FFF7ED; border:1px solid #FED7AA; border-radius:3px; padding:0.38rem 0.6rem; font-size:0.71rem; color:#92400E; }
+
+    /* ── COSTOS ── */
+    .costo-table { margin-top:1.4rem; border:1px solid rgba(0,0,0,0.08); border-radius:6px; overflow:hidden; background:white; }
+    .costo-row { display:flex; justify-content:space-between; align-items:center; padding:0.82rem 1.1rem; border-bottom:1px solid var(--humo); font-size:0.87rem; }
+    .costo-row:last-child { border-bottom:none; }
+    .costo-row.total { background:var(--noche); color:var(--arena); font-weight:700; font-size:0.95rem; }
+    .costo-rango { color:var(--verde-claro); font-weight:600; }
+    .costo-row.total .costo-rango { color:#8DC881; }
+
+    /* ── ACTIVIDADES con foto ── */
+    .act-grid { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+
+    .act-card {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.07);
+      background: white;
+    }
+
+    .act-foto {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      background: #ccc;
+    }
+    .act-foto-placeholder {
+      width: 100%;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .act-body { padding: 1rem 1rem 0.9rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+    .act-nombre { font-weight: 700; font-size: 0.92rem; margin-bottom: 0.25rem; color: var(--noche); }
+    .act-desc { font-size: 0.76rem; color: #888; line-height: 1.5; }
+    .act-precio { flex-shrink:0; font-size:0.74rem; font-weight:700; color:var(--verde); background:#EEF7EC; padding:0.22rem 0.55rem; border-radius:3px; white-space:nowrap; }
+
+    /* Foto Costanera full bleed */
+    .costanera-banner {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center 60%;
+      display: block;
+    }
+    @media(min-width:600px){ .costanera-banner { height: 360px; } }
+
+    .costanera-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+    .costanera-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(20,20,16,0.7) 100%);
+    }
+    .costanera-label {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.5rem;
+      right: 1.5rem;
+    }
+    .costanera-label h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--arena);
+      font-weight: 700;
+    }
+    .costanera-label p {
+      font-size: 0.8rem;
+      color: rgba(245,237,214,0.65);
+      margin-top: 0.2rem;
+    }
+
+    /* ── FORM ── */
+    /* ── WSP DESTACADO ── */
+    .wsp-highlight {
+      background: #0e2a18;
+      border: 1px solid rgba(37,211,102,0.25);
+      border-radius: 8px;
+      padding: 1.5rem 1.25rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .wsp-highlight-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .wsp-highlight h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--arena);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .wsp-highlight p {
+      font-size: 0.8rem;
+      color: rgba(245,237,214,0.5);
+      margin-bottom: 1rem;
+      line-height: 1.55;
+    }
+    .wsp-highlight .btn-wsp {
+      font-size: 0.95rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: 4px;
+    }
+
+    
+    /* ── CASA GARRAHAN ── */
+    .casa-section {
+      background: #fff;
+      padding: 3.5rem 0;
+    }
+    .casa-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .casa-precio-tag {
+      display: inline-block;
+      background: var(--verde);
+      color: var(--arena);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.4rem 1rem;
+      border-radius: 3px;
+      margin-bottom: 1.5rem;
+    }
+    .casa-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+    }
+    .casa-gallery img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .casa-gallery .wide {
+      grid-column: 1 / 3;
+      height: 220px;
+    }
+    .casa-quote {
+      background: var(--humo);
+      border-left: 3px solid var(--tierra);
+      padding: 1.1rem 1.25rem;
+      border-radius: 0 4px 4px 0;
+      margin: 1.5rem 0;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: #555;
+      line-height: 1.65;
+    }
+    .casa-quote-author {
+      display: block;
+      margin-top: 0.6rem;
+      font-style: normal;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--tierra);
+      letter-spacing: 0.05em;
+    }
+    .casa-frase-banner {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 1.5rem 0;
+    }
+    .casa-frase-banner img {
+      width: 100%;
+      display: block;
+    }
+    .casa-stat-row {
+      display: flex;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .casa-stat {
+      flex: 1;
+      background: #F0EBE0;
+      border-radius: 6px;
+      padding: 1rem 0.85rem;
+      text-align: center;
+    }
+    .casa-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--verde);
+      display: block;
+    }
+    .casa-stat-label {
+      font-size: 0.68rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    .form-section { background: var(--noche); padding: 3.5rem 1.5rem; }
+    .form-inner { max-width: 540px; margin: 0 auto; }
+    .form-section .section-label { color: var(--verde-claro); }
+    .form-section h2 { color: var(--arena); margin-bottom: 0.5rem; }
+    .form-section > .form-inner > p { color: rgba(245,237,214,0.55); margin-bottom: 2rem; }
+
+    .form-group { margin-bottom: 1.2rem; }
+
+    label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(245,237,214,0.55);
+      margin-bottom: 0.45rem;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 4px;
+      color: var(--arena);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.91rem;
+      padding: 0.72rem 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus { border-color: var(--verde-claro); }
+    select option { background: #141410; color: var(--arena); }
+    textarea { resize: vertical; min-height: 78px; }
+
+    .radio-group { display: flex; flex-direction: column; gap: 0.45rem; }
+    .radio-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.7rem 0.95rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .radio-option:has(input:checked) { border-color: var(--verde-claro); background: rgba(90,158,80,0.1); }
+    .radio-option input { accent-color: var(--verde-claro); width: 15px; height: 15px; flex-shrink: 0; margin-top: 2px; }
+    .radio-label { font-size: 0.87rem; color: var(--arena); line-height: 1.3; }
+    .radio-sub { font-size: 0.71rem; color: rgba(245,237,214,0.4); margin-top: 0.1rem; }
+
+    .funny-q {
+      background: rgba(196,120,58,0.1);
+      border: 1px solid rgba(196,120,58,0.25);
+      border-radius: 6px;
+      padding: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .funny-q > label { color: var(--tierra); }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--verde);
+      color: var(--arena);
+      border: none;
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn-submit:hover { background: var(--verde-claro); }
+
+    #gracias { display:none; text-align:center; padding:3rem 0 1rem; }
+    #gracias h3 { font-family:'Playfair Display',serif; font-size:1.9rem; color:var(--verde-claro); margin-bottom:0.6rem; }
+    #gracias p { color:rgba(245,237,214,0.55); font-size:0.9rem; }
+
+    .btn-wsp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 0.75rem;
+      transition: background 0.2s;
+    }
+    .btn-wsp:hover { background: #1ebe5a; }
+    .btn-wsp svg { flex-shrink: 0; }
+
+    .wsp-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.1rem 0 0;
+    }
+    .wsp-divider::before, .wsp-divider::after {
+      content: '';
+      flex: 1;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .wsp-divider span {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,237,214,0.3);
+    }
+
+    footer {
+      background: #0D0D0A;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.7rem;
+      color: rgba(245,237,214,0.2);
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+<!-- HERO -->
+<div class="hero">
+<div class="hero-bg"></div>
+<div class="hero-gradient"></div>
+<div class="hero-content">
+<div class="hero-eyebrow">Misión oficial · Julio 2026</div>
+<h1>Operación<em>Chaquito</em></h1>
+<div class="hero-meta">
+<span class="badge badge-tierra">24 — 26 de julio</span>
+<span class="badge badge-outline">Resistencia · Chaco</span>
+</div>
+</div>
+<div class="hero-scroll">
+<span>scroll</span>
+<svg fill="none" height="14" stroke="rgba(245,237,214,0.8)" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>
+</div>
+</div>
+
+
+
+<!-- INTRO TEXT -->
+<section>
+<div class="section-label">El plan</div>
+<h2>Un finde largo en el norte.</h2>
+<p>Arte en cada esquina, fogón con historia, el Paraná al atardecer y un escape room para ver quién quiebra bajo presión. Todo a 1h30 en avión desde Buenos Aires.</p>
+</section>
+<hr class="divider"/>
+<!-- VUELOS -->
+<section>
+<div class="section-label">Cómo llegar</div>
+<h2>Elegí tu vuelo</h2>
+<p>Hay dos aeropuertos posibles. Coordinen para llegar cerca y compartir traslado.</p>
+<div class="vuelos-grid">
+<div class="vuelo-card v-verde">
+<div class="vuelo-top">
+<div class="vuelo-aerolinea">JetSmart</div>
+<div class="vuelo-dest">✈ Resistencia RES</div>
+</div>
+<div class="vuelo-precio">~USD 268</div>
+<div class="vuelo-precio-sub">ida y vuelta · tarifa base</div>
+<div class="vuelo-chips">
+<span class="chip">🛫 Aeroparque</span>
+<span class="chip">⏱ 1h 30m directo</span>
+<span class="chip">Llegan directo a Resis</span>
+</div>
+</div>
+<div class="vuelo-card v-azul">
+<div class="vuelo-top">
+<div class="vuelo-aerolinea">Aerolíneas Argentinas</div>
+<div class="vuelo-dest">✈ Resistencia RES</div>
+</div>
+<div class="vuelo-precio">~USD 244</div>
+<div class="vuelo-precio-sub">ida y vuelta · tarifa base · más confiable</div>
+<div class="vuelo-chips">
+<span class="chip">🛫 Aeroparque</span>
+<span class="chip">⏱ 1h 35m directo</span>
+</div>
+</div>
+<div class="vuelo-card v-tierra">
+<div class="vuelo-top">
+<div class="vuelo-aerolinea">Flybondi</div>
+<div class="vuelo-dest">✈ Corrientes CNQ</div>
+</div>
+<div class="vuelo-precio">~USD 174</div>
+<div class="vuelo-precio-sub">ida y vuelta · la más barata</div>
+<div class="vuelo-chips">
+<span class="chip">🛫 Aeroparque</span>
+<span class="chip">⏱ 1h 30m directo</span>
+<span class="chip">+ 20 min en auto a Resis</span>
+</div>
+<div class="warn">⚠️ Historial de cancelaciones y demoras. Si eligen esta opción, contraten seguro de viaje.</div>
+</div>
+</div>
+</section>
+<hr class="divider"/>
+<!-- COSTOS -->
+<section>
+<div class="section-label">Plata</div>
+<h2>¿Cuánto sale el finde?</h2>
+<p>Estimativo por persona. El alojamiento es en casa grande, todos juntos, entre 15 y 30 USD/noche.</p>
+<div class="costo-table">
+<div class="costo-row"><span>✈️ Vuelo ida y vuelta</span><span class="costo-rango">USD 174 – 268</span></div>
+<div class="costo-row"><span>🏠 Alojamiento (2 noches)</span><span class="costo-rango">USD 30 – 60</span></div>
+<div class="costo-row"><span>🍻 Actividades y bares</span><span class="costo-rango">USD 25 – 40</span></div>
+<div class="costo-row"><span>🍖 Comidas (2 días)</span><span class="costo-rango">USD 20 – 35</span></div>
+<div class="costo-row total"><span>Total estimado</span><span class="costo-rango">USD 249 – 408</span></div>
+</div>
+</section>
+<hr class="divider"/>
+<!-- VIDEO BIENAL -->
+<div style="background: var(--noche); padding: 0;">
+<div style="max-width:640px; margin:0 auto; padding: 3.5rem 1.5rem 0;">
+<div class="section-label" style="color: var(--verde-claro);">En vivo</div>
+<h2 style="color: var(--arena); margin-bottom: 1rem;">¿Alguna vez viste nacer una obra de arte?</h2>
+<p style="color: rgba(245,237,214,0.55); margin-bottom: 1.5rem;">El espacio público de Resistencia se convierte en taller a cielo abierto. Esto es lo que vamos a ver.</p>
+</div>
+<video autoplay="" controls="" loop="" muted="" playsinline="" src="bienal.mp4" style="width:100%; display:block; max-height:520px; object-fit:cover;"></video>
+</div>
+<!-- ACTIVIDADES -->
+<section>
+<div class="section-label">Agenda</div>
+<h2>Lo que vamos a hacer</h2>
+<div class="act-grid">
+<!-- Bienal -->
+<div class="act-card">
+<div class="act-foto-placeholder" style="background:#1e3a1a;">🗿</div>
+<div class="act-body">
+<div>
+<div class="act-nombre">Bienal Internacional de Escultura</div>
+<div class="act-desc">Más de 660 esculturas distribuidas por toda la ciudad. El evento cumbre del Chaco, único en el mundo.</div>
+</div>
+<div class="act-precio">Gratis</div>
+</div>
+</div>
+<!-- Fogón -->
+<div class="act-card">
+<div class="act-foto-placeholder" style="background:#2a1a0e;">🔥</div>
+<div class="act-body">
+<div>
+<div class="act-nombre">El Fogón de los Arrieros</div>
+<div class="act-desc">Ícono cultural del Chaco. Museo privado con obras de Fontana, Borges, Castagnino y miles de objetos únicos coleccionados por sus fundadores.</div>
+</div>
+<div class="act-precio">~USD 3–5</div>
+</div>
+</div>
+<!-- Escape Room -->
+<div class="act-card">
+<div class="act-foto-placeholder" style="background:#0e1a2a;">🔐</div>
+<div class="act-body">
+<div>
+<div class="act-nombre">Escape Room</div>
+<div class="act-desc">¿Quién del grupo rompe bajo presión? La dinámica más honesta para conocerse de verdad.</div>
+</div>
+<div class="act-precio">~USD 7–10</div>
+</div>
+</div>
+<!-- Tour de bares -->
+<div class="act-card">
+<div class="act-foto-placeholder" style="background:#1a1208;">🍺</div>
+<div class="act-body">
+<div>
+<div class="act-nombre">Tour de Bares</div>
+<div class="act-desc">La noche chaqueña tiene su propio ritmo. Ruta de bares a definir colectivamente.</div>
+</div>
+<div class="act-precio">~USD 15–25</div>
+</div>
+</div>
+</div>
+</section>
+<!-- COSTANERA — full bleed con foto -->
+<div class="costanera-wrapper" style="background: #0a1a10; min-height: 200px; display:flex; align-items:flex-end;">
+<div class="costanera-overlay" style="display:none;"></div>
+<div class="costanera-label">
+<h3>Costanera Correntina</h3>
+<p>Río Paraná · Atardecer obligatorio · Mate incluido · Gratis</p>
+</div>
+</div>
+<!-- CASA GARRAHAN CHACO -->
+
+<!-- FORM -->
+<div class="form-section">
+<div class="form-inner">
+
+<div class="section-label">Y además — completá esto</div>
+<h2>¿Estás dentro de la misión?</h2>
+<p>Para tener los datos organizados. Tarda 2 minutos.</p>
+<form id="viaje-form" name="chaquito-2026">
+<input name="form-name" type="hidden" value="chaquito-2026"/>
+<div class="form-group">
+<label>Tu nombre</label>
+<input name="nombre" placeholder="Nombre y apellido" required="" type="text"/>
+</div>
+<div class="form-group">
+<label>¿Venís?</label>
+<div class="radio-group">
+<label class="radio-option">
+<input name="viene" required="" type="radio" value="si"/>
+<div>
+<div class="radio-label">✅ Sí, estoy dentro</div>
+<div class="radio-sub">Confirmado, me las arreglo para llegar</div>
+</div>
+</label>
+<label class="radio-option">
+<input name="viene" type="radio" value="quizas"/>
+<div>
+<div class="radio-label">🤔 Tal vez, estoy viendo</div>
+<div class="radio-sub">Todavía no puedo confirmar al 100%</div>
+</div>
+</label>
+<label class="radio-option">
+<input name="viene" type="radio" value="no"/>
+<div>
+<div class="radio-label">😔 No puedo esta vez</div>
+<div class="radio-sub">Mala suerte, la próxima</div>
+</div>
+</label>
+</div>
+</div>
+<div class="form-group">
+<label>¿Cómo llegás?</label>
+<div class="radio-group">
+<label class="radio-option">
+<input name="vuelo" type="radio" value="jetsmart-res"/>
+<div>
+<div class="radio-label">JetSmart → Resistencia</div>
+<div class="radio-sub">~USD 268 · Aeroparque</div>
+</div>
+</label>
+<label class="radio-option">
+<input name="vuelo" type="radio" value="aerolineas-res"/>
+<div>
+<div class="radio-label">Aerolíneas → Resistencia</div>
+<div class="radio-sub">~USD 244 · Aeroparque</div>
+</div>
+</label>
+<label class="radio-option">
+<input name="vuelo" type="radio" value="flybondi-cnq"/>
+<div>
+<div class="radio-label">Flybondi → Corrientes</div>
+<div class="radio-sub">~USD 174 · + 20 min en auto a Resis</div>
+</div>
+</label>
+<label class="radio-option">
+<input name="vuelo" type="radio" value="otro"/>
+<div><div class="radio-label">Todavía no sé</div></div>
+</label>
+</div>
+</div>
+<div class="form-group">
+<label>Restricciones alimentarias</label>
+<select name="restricciones">
+<option value="">Ninguna, como de todo</option>
+<option value="vegano">Vegano/a</option>
+<option value="vegetariano">Vegetariano/a</option>
+<option value="celiaco">Celíaco/a</option>
+<option value="otro">Otra (comentar abajo)</option>
+</select>
+</div>
+<div class="funny-q">
+<label>¿Qué vas a aportar al grupo?</label>
+<div class="radio-group">
+<label class="radio-option">
+<input name="aporte" type="radio" value="energia"/>
+<div class="radio-label">⚡ Energía y hype constante</div>
+</label>
+<label class="radio-option">
+<input name="aporte" type="radio" value="drama"/>
+<div class="radio-label">🎭 Drama y contenido para el grupo</div>
+</label>
+<label class="radio-option">
+<input name="aporte" type="radio" value="logistica"/>
+<div class="radio-label">🗺️ Organización y GPS humano</div>
+</label>
+<label class="radio-option">
+<input name="aporte" type="radio" value="empanadas"/>
+<div class="radio-label">🥟 Empanadas y buena onda</div>
+</label>
+</div>
+</div>
+<div class="form-group">
+<label>Algo más</label>
+<textarea name="comentarios" placeholder="Preguntas, ideas, lo que sea..."></textarea>
+</div>
+<button class="btn-submit" type="submit">Confirmar mi lugar en la misión →</button>
+<p style="margin:12px 0 0;font-size:14px;opacity:.75">Copia de muestra para el portfolio: este formulario no envía datos.</p></form></div>
+</div>
+<footer>
+  OPERACIÓN CHAQUITO  ·  24–26 JULIO 2026  ·  RESISTENCIA, CHACO
+</footer>
+<script>document.getElementById("viaje-form").addEventListener("submit",function(e){e.preventDefault();alert;var b=this.querySelector("[type=submit]");if(b){b.textContent="Copia de muestra: no se envían datos";}});</script></body>
+</html>
