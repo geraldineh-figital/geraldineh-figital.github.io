@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio de Geraldine Horñachek, diseñadora UX/UI y arquitecta.">
+<title>UX/UI · Geraldine Horñachek</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 22'%3E%3Ccircle cx='11' cy='11' r='10' fill='%23b9472a'/%3E%3Ccircle cx='23' cy='11' r='10' fill='%231b1638'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root{
+  --ter:#b9472a; --ros:#d94f7c; --ros-d:#a8345d; --ocr:#e3a12f; --ver:#3f7d3a;
+  --cre:#f6e6c8; --cre-2:#fbf3e4; --ink:#1b1638; --ink-2:#4b4466; --line:#e6d3b3; --card:#fffaf1;
+  --accent:var(--ros-d);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Work Sans",system-ui,sans-serif;color:var(--ink);background:var(--cre-2);line-height:1.6;font-size:18px}
+a{color:var(--ros-d);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.015em}
+.eyebrow{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--ter);font-weight:700;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ocr);flex:none}
+
+/* HERO: muro Barragán */
+.top a{color:var(--ink)}
+header.hero{position:relative;overflow:hidden;background:var(--ros);color:var(--ink);padding:110px 0 96px;isolation:isolate}
+header.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(27,22,56,.0) 0 48%,rgba(27,22,56,.16) 48% 100%);z-index:-1;animation:luz 14s ease-in-out infinite alternate}
+@keyframes luz{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.hero .wrap{position:relative;z-index:2}
+.hero .wrap>*{max-width:min(720px,58%)}
+.hero .tags{max-width:min(720px,58%)}
+.hero .eyebrow{color:var(--ink)}
+.hero .eyebrow::before{background:var(--cre)}
+.hero h1{font-size:clamp(44px,7vw,88px);font-weight:700;margin:18px 0 26px;max-width:14ch}
+.hero h1 em{font-style:italic;color:var(--cre);font-weight:500}
+.hero p.lead{font-size:21px;color:var(--ink);max-width:640px;background:var(--cre);padding:18px 22px;box-shadow:10px 10px 0 var(--ter)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.tag{border:2px solid var(--ink);background:transparent;padding:6px 14px;font-size:15px;font-weight:500}
+.tag.on{background:var(--ink);color:var(--cre)}
+.hero .contact{margin-top:28px;font-size:16px;color:var(--ink);font-weight:500}
+.hero .contact a{color:var(--ink);margin-right:18px;font-weight:700}
+.forms{position:absolute;right:0;top:40px;bottom:0;width:38%;z-index:1;pointer-events:none}
+.forms svg{width:100%;height:100%}
+.forms .f{transform-box:fill-box;transform-origin:center;animation:entra 1.2s cubic-bezier(.2,.9,.3,1) both}
+@keyframes entra{from{opacity:0;transform:translateY(60px) scale(.9)}}
+.forms .gira{animation:entra 1.2s cubic-bezier(.2,.9,.3,1) both,gira 40s linear 1.2s infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* tira en loop */
+.tira{background:var(--ink);color:var(--cre);overflow:hidden;white-space:nowrap;border-block:4px solid var(--ocr)}
+.tira .track{display:inline-flex;gap:46px;padding:16px 0;animation:loop 38s linear infinite;font-family:"Fraunces";font-size:26px}
+.tira span{display:inline-flex;align-items:center;gap:46px}
+.tira i{display:inline-block;width:14px;height:14px;background:var(--ocr)}
+.tira i.c{border-radius:50%;background:var(--ros)}
+.tira i.t{background:none;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:15px solid var(--cre)}
+@keyframes loop{to{transform:translateX(-50%)}}
+
+/* índice de casos: bloques de color */
+.index{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:64px 0 56px}
+.index a{position:relative;display:block;padding:34px 30px 38px;text-decoration:none;color:var(--ink);min-height:250px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.index a:nth-child(1){background:var(--ter);color:var(--cre)}
+.index a:nth-child(2){background:var(--ocr)}
+.index a:nth-child(3){background:var(--ver);color:var(--cre)}
+.index a::after{content:"";position:absolute;right:-50px;bottom:-50px;width:150px;height:150px;border-radius:50%;background:rgba(246,230,200,.25);transition:transform .5s}
+.index a:hover{transform:translateY(-8px)}
+.index a:hover::after{transform:scale(1.4)}
+.index .num{font-family:"Fraunces";font-size:56px;font-weight:700;line-height:1;opacity:.9}
+.index h3{font-size:30px;margin:14px 0 8px}
+.index p{font-size:16px;opacity:.92}
+
+/* casos */
+section.case{padding:96px 0;position:relative}
+section.case:nth-of-type(even){background:var(--cre)}
+.case-head{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end}
+.case-head h2{font-size:clamp(40px,5.5vw,68px);margin-top:12px}
+.case-head .sub{color:var(--ink-2);font-size:20px;margin-top:14px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;background:var(--ink);color:var(--cre);padding:24px 26px;font-size:15.5px;box-shadow:12px 12px 0 var(--ros)}
+.meta b{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ocr);font-weight:700}
+.block{margin-top:64px}
+.block h3{font-size:34px;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cols.two{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border-top:6px solid var(--ter);padding:24px;box-shadow:0 1px 0 var(--line)}
+.cols .card:nth-child(3n+2){border-top-color:var(--ocr)}
+.cols .card:nth-child(3n+3){border-top-color:var(--ver)}
+.card h4{font-size:18px;margin-bottom:6px}
+.card p{font-size:16px;color:var(--ink-2)}
+.big{font-family:"Fraunces";font-size:72px;font-weight:700;color:var(--ter);line-height:1}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.steps li{list-style:none;counter-increment:s;padding:20px 18px 24px;font-size:15.5px;background:var(--card);border-right:2px solid var(--cre)}
+.steps li:nth-child(odd){background:var(--cre)}
+.steps li::before{content:"0" counter(s);display:block;font-family:"Fraunces";color:var(--ros-d);font-size:34px;font-weight:700;margin-bottom:6px}
+.steps li b{display:block;font-size:16.5px;margin-bottom:4px}
+figure{margin-top:26px}
+figure img{width:100%;display:block;border:2px solid var(--ink);background:#fff;box-shadow:12px 12px 0 var(--ocr)}
+figure.tall img{max-height:540px;object-fit:cover;object-position:top}
+figure.scroll .frame{max-height:640px;overflow-y:auto;border:2px solid var(--ink);box-shadow:12px 12px 0 var(--ocr)}
+figure.scroll .frame img{border:0;box-shadow:none}
+figcaption{font-size:15px;color:var(--ink-2);margin-top:16px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.ba .label{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;margin-bottom:12px}
+.label.before{background:var(--ink);color:var(--cre)}
+.label.after{background:var(--ros);color:var(--ink)}
+.ia{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ia .mod{background:var(--card);border-left:6px solid var(--ros);padding:18px 20px}
+.ia .mod h4{font-size:17px;margin-bottom:6px}
+.ia .mod ul{padding-left:18px;font-size:15px;color:var(--ink-2)}
+.callout{background:var(--ink);color:var(--cre);padding:32px 34px;margin-top:26px;position:relative;overflow:hidden}
+.callout::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--ros);opacity:.9}
+.callout h4{font-family:"Fraunces";font-size:26px;margin-bottom:12px;color:var(--ocr);position:relative;z-index:1}
+.callout ul{padding-left:20px;position:relative;z-index:1;max-width:82%}
+.pending{border:2px dashed var(--ink-2);padding:40px;text-align:center;color:var(--ink-2);font-size:16px;background:var(--cre)}
+ul.clean{padding-left:20px}
+ul.clean li{margin-bottom:6px}
+.more{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:30px}
+.pcard{background:var(--card);display:flex;flex-direction:column;border-bottom:6px solid var(--ros);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.pcard:hover{transform:translateY(-6px)}
+.pcard img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block}
+.pcard .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcard .tagline{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ter);font-weight:700}
+.pcard h4{font-family:"Fraunces",serif;font-size:24px}
+.pcard p{font-size:15.5px;color:var(--ink-2);flex:1}
+.btn{display:inline-block;align-self:flex-start;background:var(--ink);color:var(--cre);text-decoration:none;font-size:15px;font-weight:600;padding:10px 18px}
+.btn:hover{background:var(--ros-d)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.alt{background:var(--ros);color:var(--ink)}
+.btn.alt:hover{background:var(--ter);color:var(--cre)}
+footer{padding:96px 0 110px;background:var(--ter);color:var(--cre);position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;right:-90px;bottom:-140px;width:340px;height:340px;border-radius:50%;background:var(--ocr)}
+footer::after{content:"";position:absolute;right:8%;top:-1px;width:120px;height:200px;background:var(--ros)}
+footer .wrap{position:relative;z-index:1}
+footer h2{font-size:clamp(38px,5vw,60px);margin-bottom:22px}
+footer .card{background:var(--cre);color:var(--ink)}
+footer .contact{color:var(--cre);font-size:17px}
+footer .contact a{color:var(--cre);font-weight:700}
+
+/* motion: aparición al scroll */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.9,.3,1),transform .9s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ln{display:block;overflow:hidden}
+.ln>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.9,.3,1)}
+.in .ln>span,.ln.in>span{transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}.ln>span{transform:none}
+}
+@media(max-width:820px){
+  .case-head,.cols,.cols.two,.shots,.ba,.ia,.index,.more{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .forms{opacity:.3;width:90%}
+  .hero .wrap>*,.hero .tags{max-width:100%}
+  .callout ul{max-width:100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 34 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#b9472a"/><circle cx="23" cy="11" r="10" fill="#1b1638"/><path d="M17 3.5a10 10 0 0 1 0 15a10 10 0 0 1 0-15z" fill="#e3a12f"/></svg>Geraldine Horñachek</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav">
+      <a href="../arquitectura/">Arquitectura</a>
+      <a href="./" aria-current="page">UX/UI</a>
+      <a href="../#figital">Figital</a>
+      <a href="../#arte">Arte</a>
+      <a href="../#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<header class="hero">
+<div class="forms" aria-hidden="true"><svg viewBox="0 0 500 600" preserveAspectRatio="xMaxYMax meet">
+<rect class="f" x="210" y="60" width="200" height="260" fill="#b9472a" style="animation-delay:.1s"/>
+<rect class="f" x="230" y="80" width="200" height="260" fill="#1b1638" opacity=".18" style="animation-delay:.1s"/>
+<circle class="f gira" cx="190" cy="330" r="120" fill="#e3a12f" style="animation-delay:.3s"/>
+<path class="f" d="M300 600a130 130 0 0 1 260 0Z" fill="#3f7d3a" style="animation-delay:.5s"/>
+<path class="f" d="M90 600V540H150V480H210V420H270V600Z" fill="#f6e6c8" style="animation-delay:.7s"/>
+<circle class="f" cx="420" cy="420" r="34" fill="#f6e6c8" style="animation-delay:.9s"/>
+</svg></div>
+  <div class="wrap">
+    <p style="margin-bottom:14px"><a href="../" style="color:var(--ink);font-weight:600;font-size:16px">Volver al universo</a></p>
+    <div class="eyebrow">Portfolio · Diseño UX/UI</div>
+    <h1>Geraldine Horñachek.<br>Diseño espacios, <em>y ahora también pantallas.</em></h1>
+    <p class="lead">Arquitecta en transición al mundo tech. Busco unir el diseño físico y el digital para que la identidad y la comunicación de una marca sean coherentes en ambos mundos: lo que llamo diseño figital. Lo que más me interesa es validar: pruebas A/B, testeo con usuarios y co-diseño.</p>
+    <div class="tags">
+      <span class="tag on">Arquitectura de información</span><span class="tag on">Figma</span><span class="tag">Customer journey</span><span class="tag">Wireframes y prototipos</span><span class="tag">Testeo con usuarios</span><span class="tag">Design System</span><span class="tag">Scrum Grand Master</span><span class="tag">IA en el flujo de trabajo</span>
+    </div>
+    <p class="contact"><a href="https://www.linkedin.com/in/geraldine-hor%C3%B1achek-a61420151/">LinkedIn</a> geraldine.h13@gmail.com · Resistencia, Chaco · Remoto o híbrido, con disponibilidad para mudarme a CABA</p>
+  </div>
+</header>
+<div class="tira" aria-hidden="true"><div class="track"><span>Arquitectura de información<i class=""></i></span><span>Figma<i class="c"></i></span><span>Design System<i class="t"></i></span><span>Testeo con usuarios<i class=""></i></span><span>Prototipos<i class="c"></i></span><span>Diseño figital<i class="t"></i></span><span>Scrum<i class=""></i></span><span>Arquitectura de información<i class=""></i></span><span>Figma<i class="c"></i></span><span>Design System<i class="t"></i></span><span>Testeo con usuarios<i class=""></i></span><span>Prototipos<i class="c"></i></span><span>Diseño figital<i class="t"></i></span><span>Scrum<i class=""></i></span></div></div>
+
+<div class="wrap">
+  <nav class="index">
+    <a href="#servisoft"><span class="num">01</span><h3>Servisoft Algodón</h3><p>De software de escritorio a plataforma web: reestructuración del menú, dashboards por rol y sitio institucional.</p></a>
+    <a href="#bybikes"><span class="num">02</span><h3>By Bikes</h3><p>E-commerce de bicicletas y accesorios: identidad, catálogo y migración de Shopify a Tiendanube.</p></a>
+    <a href="#nbch"><span class="num">03</span><h3>NBCH · app para jubilados</h3><p>Proyecto de formación: accesibilidad para personas mayores en la app del banco que paga los haberes previsionales del Chaco.</p></a>
+  </nav>
+  <p style="margin:-24px 0 40px;font-size:15px"><a href="#mas-proyectos">Ver más proyectos de formación →</a></p>
+</div>
+
+<!-- CASO 1 -->
+<section class="case" id="servisoft">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <div class="eyebrow">Caso 01 · Producto B2B</div>
+        <h2>Servisoft Algodón</h2>
+        <p class="sub">Rediseñar la experiencia de un software de gestión para la cadena algodonera, en su paso del escritorio a la web.</p>
+      </div>
+      <div class="meta">
+        <div><b>Rol</b>UX/UI Designer (freelance)</div>
+        <div><b>Año</b>2024 – 2025</div>
+        <div><b>Herramientas</b>Figma, hoja de relevamiento</div>
+        <div><b>Alcance</b>Plataforma web + sitio institucional</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>El desafío</h3>
+      <div class="cols">
+        <div class="card"><div class="big">15</div><h4>secciones principales</h4><p>Demasiadas opciones visibles al inicio: abrumaban a quien usaba el sistema por primera vez.</p></div>
+        <div class="card"><div class="big">5+</div><h4>tipos de usuario</h4><p>Gerente, depósito, balancero, jefe de fábrica y administración navegaban la misma estructura, pensada por módulo técnico y no por tarea.</p></div>
+        <div class="card"><div class="big">×</div><h4>lenguaje técnico</h4><p>Nombres heredados del sistema de escritorio que no comunicaban la acción, submenús en varios niveles y funciones repetidas.</p></div>
+      </div>
+      <p style="margin-top:22px;color:var(--ink-2)">Así se veía la versión web inicial: menú de reportes plano, tablas sin jerarquía y tableros embebidos sin contexto.</p>
+      <div class="shots" style="margin-top:6px">
+        <figure><img src="img/antes-desmote.jpg" alt="Versión anterior: pantalla Desmote del día"><figcaption>Antes · Desmote del día</figcaption></figure>
+        <figure><img src="img/antes-lotes.jpg" alt="Versión anterior: informe de lotes"><figcaption>Antes · Informe de lotes</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Proceso</h3>
+      <ol class="steps">
+        <li><b>Relevar</b>Inventario de cada ítem del menú: función, tipo de usuario y frecuencia de uso.</li>
+        <li><b>Diagnosticar</b>Detectar redundancias, acciones escondidas y términos que confundían.</li>
+        <li><b>Reestructurar</b>Nueva arquitectura de información por etapas del proceso algodonero.</li>
+        <li><b>Prototipar y testear</b>Prototipo en Figma probado con usuarios clave e iterado con el cliente.</li>
+        <li><b>Documentar</b>Mapa del menú con jerarquía, descripción y justificación UX de cada ítem.</li>
+      </ol>
+      <figure class="tall"><img src="img/relevamiento.jpg" alt="Hoja de relevamiento del menú de Servisoft"><figcaption>Relevamiento funcional: cada ítem del menú con su sección, funcionalidad, usuarios y propuesta.</figcaption></figure>
+    </div>
+
+    <div class="block">
+      <h3>La nueva arquitectura: de 15 a 6 secciones</h3>
+      <div class="ia">
+        <div class="mod"><h4>Logística</h4><ul><li>Dashboard de logística</li><li>Balanza: ingreso y egreso</li><li>Estado de celdas en playa</li><li>Choferes y transportistas</li></ul></div>
+        <div class="mod"><h4>Producción</h4><ul><li>Dashboard de producción</li><li>Registro de fardos y semilla</li><li>Sectores y equipos</li><li>Insumos y mantenimiento</li></ul></div>
+        <div class="mod"><h4>Comercialización</h4><ul><li>Dashboard comercial</li><li>Contratos</li><li>Órdenes de despacho</li><li>Clasificación de fibra</li></ul></div>
+        <div class="mod"><h4>Administración</h4><ul><li>Dashboard administrativo</li><li>Liquidaciones</li><li>Facturación y retenciones</li><li>Reportes contables</li></ul></div>
+        <div class="mod"><h4>Configuración</h4><ul><li>Usuarios y permisos</li><li>Parámetros generales</li><li>Clientes y productores</li><li>Integraciones (John Deere)</li></ul></div>
+        <div class="mod"><h4>Soporte <span style="font-weight:400;color:var(--accent)">· nuevo</span></h4><ul><li>Manual de usuario</li><li>Reporte de incidencias</li><li>Contacto técnico</li></ul></div>
+      </div>
+      <div class="callout">
+        <h4>Decisiones de diseño</h4>
+        <ul class="clean">
+          <li>Máximo dos niveles de navegación y nombres que describen la acción.</li>
+          <li>Cada módulo tiene su propio dashboard según el rol; cada perfil ve solo lo que usa.</li>
+          <li>Menú lateral expandible con búsqueda, íconos acompañados de texto y botones fijos para las tareas más frecuentes.</li>
+          <li>Una sección de Soporte para bajar la dependencia del equipo técnico.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>La propuesta</h3>
+      <div class="ba">
+        <div><span class="label before">Antes</span><figure style="margin-top:0"><img src="img/antes-playas.jpg" alt="Antes: tablero de playas y módulos"></figure></div>
+        <div><span class="label after">Después</span><figure style="margin-top:0"><img src="img/servisoft-dashboard.jpg" alt="Propuesta: dashboard de bienvenida"></figure></div>
+      </div>
+      <div class="shots">
+        <figure><img src="img/servisoft-reporte.jpg" alt="Propuesta: pantalla de reporte"><figcaption>Pantalla de reporte: indicadores clave, filtros y planilla descargable en un mismo lugar.</figcaption></figure>
+        <figure><img src="img/servisoft-registro.jpg" alt="Propuesta: registro paso 1"><figcaption>Registro en pasos, con ayudas en cada campo.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Sitio institucional</h3>
+      <p style="color:var(--ink-2);max-width:760px">Diseñé el sitio completo, con páginas principales y secundarias, y lo alineé con la identidad de la marca en paleta, tipografía, tono y voz. El recorrido empieza con la propuesta de valor, sigue con los clientes y los módulos del sistema y cierra con casos de éxito y contacto.</p>
+      <figure><img src="img/sitio-home.jpg" alt="Sitio Servisoft: portada"><figcaption>Portada: propuesta de valor y llamado a la acción · gruposervisoft.com</figcaption></figure>
+      <div class="shots">
+        <figure><img src="img/sitio-modulos.jpg" alt="Sitio Servisoft: módulos del sistema"><figcaption>Módulos del sistema presentados como un ciclo, con un llamado a pedir una demo.</figcaption></figure>
+        <div>
+          <figure style="margin-top:22px"><img src="img/sitio-dispositivos.jpg" alt="Sitio Servisoft: plataforma en todos los dispositivos"><figcaption>La plataforma en escritorio, notebook y celular.</figcaption></figure>
+          <figure><img src="img/sitio-casos.jpg" alt="Sitio Servisoft: casos de éxito"><figcaption>Casos de éxito con resultados medibles.</figcaption></figure>
+        </div>
+      </div>
+      <figure class="scroll"><div class="frame"><img src="img/sitio-completo.jpg" alt="Sitio Servisoft: página completa"></div><figcaption>Página de inicio completa (desplazá dentro del marco).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CASO 2 -->
+<section class="case" id="bybikes">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <div class="eyebrow">Caso 02 · E-commerce</div>
+        <h2>By Bikes</h2>
+        <p class="sub">Llevar a la web una tienda de bicicletas, accesorios, repuestos y suplementación, con la identidad del local.</p>
+      </div>
+      <div class="meta">
+        <div><b>Rol</b>Diseño UX/UI y Branding · Naveo</div>
+        <div><b>Año</b>2026</div>
+        <div><b>Plataformas</b>Shopify → Tiendanube</div>
+        <div><b>Alcance</b>Tienda online + sistema interno</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Qué hicimos</h3>
+      <div class="cols two">
+        <div class="card"><h4>Arquitectura del catálogo</h4><p>Ordené cientos de productos en cuatro categorías (Bicicletas, Accesorios, Suplementación y Repuestos), con subcategorías por marca y tipo, para que se encuentre todo en pocos clics.</p></div>
+        <div class="card"><h4>Identidad visual</h4><p>Diseñé la tienda con la identidad del local, desde la portada (hero, marcas, colecciones, newsletter) hasta las páginas de producto.</p></div>
+        <div class="card"><h4>De Shopify a Tiendanube</h4><p>Construimos la tienda primero en Shopify y, por conveniencia operativa del cliente, la migramos a Tiendanube con ayuda de IA.</p></div>
+        <div class="card"><h4>Sistema interno</h4><p>Colaboré en la puesta en marcha de stock, códigos SKU e imágenes de producto.</p></div>
+      </div>
+      <figure><img src="img/bb-home.jpg" alt="By Bikes: portada de la tienda"><figcaption>Portada: marcas a la vista, menú por categorías y beneficios clave (envío, compra protegida, medios de pago, asesoramiento).</figcaption></figure>
+      <div class="shots">
+        <figure><img src="img/bb-categorias.jpg" alt="By Bikes: compra por categoría"><figcaption>Las cuatro categorías del catálogo como puerta de entrada.</figcaption></figure>
+        <figure><img src="img/bb-catalogo.jpg" alt="By Bikes: catálogo de productos"><figcaption>Fichas de producto con variantes de color, precio y llamado a comprar.</figcaption></figure>
+      </div>
+      <div class="shots">
+        <figure><img src="img/bb-nosotros.jpg" alt="By Bikes: quiénes somos"><figcaption>Quiénes somos: la historia del local en Margarita Belén, contada con su propia voz.</figcaption></figure>
+        <div>
+          <figure><img src="img/bb-motivos.jpg" alt="By Bikes: motivos para pedalear"><figcaption>Mensajes pensados desde los motivos del cliente, no desde el producto.</figcaption></figure>
+          <figure><img src="img/bb-cta.jpg" alt="By Bikes: llamado a la acción"><figcaption>Cierre con un llamado a elegir bicicleta.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CASO 3 -->
+<section class="case" id="nbch">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <div class="eyebrow">Caso 03 · Fintech · Accesibilidad para personas mayores · Proyecto de formación</div>
+        <h2>NBCH · una app bancaria para jubilados</h2>
+        <p class="sub">El Nuevo Banco del Chaco paga los haberes de todos los activos y pasivos del Estado provincial: buena parte de sus usuarios son jubilados y pensionados. Rediseñé su app para que una persona mayor pueda transferir y pagar sin ir a la sucursal ni pedirle ayuda a nadie.</p>
+      </div>
+      <div class="meta">
+        <div><b>Contexto</b>UX/UI Avanzado · Coderhouse (2023)</div>
+        <div><b>Plataforma</b>App mobile (Android)</div>
+        <div><b>Métodos</b>Encuesta, journey map, tree testing, card sorting</div>
+        <div><b>Alcance</b>Research, arquitectura, UX writing, UI y Design System</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>El problema</h3>
+      <div class="cols">
+        <div class="card"><div class="big">Filas</div><h4>sucursales saturadas</h4><p>Cada fecha de cobro, filas de horas en todo el Chaco. Muchas personas mayores, además, no pueden ir en persona.</p></div>
+        <div class="card"><div class="big">16</div><h4>usuarios encuestados</h4><p>Dos grupos: de 30 a 50 años, y mayores de 60 que cobran haberes previsionales. Una parte grande no usaba la app.</p></div>
+        <div class="card"><div class="big">16</div><h4>pasos para transferir</h4><p>Desde descargar la app hasta compartir el comprobante: validaciones con fotos del DNI, selfie, preguntas de seguridad y un token que cambia cada 60 segundos.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Lo que dijeron los usuarios</h3>
+      <div class="callout">
+        <h4>Frases textuales de la encuesta</h4>
+        <ul>
+          <li>“Muy difícil de utilizar para la gente mayor.”</li>
+          <li>“No, yo debo hacerle las gestiones a mi abuela.”</li>
+          <li>“Prefiero ir al banco, me da más seguridad.”</li>
+          <li>“Hay demasiados canales de gestión, marean.”</li>
+          <li>“Pasos innecesarios para determinadas transacciones.”</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Juana, 63 años, docente jubilada</h3>
+      <p style="color:var(--ink-2);max-width:780px">Es fecha de cobro y los cajeros están llenos: Juana descarga la app para hacer una transferencia. En el mapa de su recorrido aparecen los puntos de quiebre: “Me aparecen 3 apps de NBCH”, “La foto salió mal”, “¿Mi CUIL?”, “¿60 segundos? Cambió el token”. El objetivo del rediseño fue que ella pudiera hacerlo sola.</p>
+    </div>
+
+    <div class="block">
+      <h3>Proceso</h3>
+      <ol class="steps">
+        <li><b>Investigar</b>Desk research, encuesta a 16 usuarios y Lean UX Canvas.</li>
+        <li><b>Mapear</b>Journey map de Juana: 16 pasos y sus emociones.</li>
+        <li><b>Testear la arquitectura</b>Tree testing con 10 usuarios y card sorting híbrido.</li>
+        <li><b>Priorizar</b>Matriz de valor y factibilidad: la interfaz para personas mayores, en prioridad 1.</li>
+        <li><b>Diseñar</b>Wireframes, UX writing, Design System y prototipo en Figma.</li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <h3>Decisiones de diseño para personas mayores</h3>
+      <div class="ia">
+        <div class="mod"><h4>Menos caminos</h4><ul><li>De 5 secciones con íconos confusos a 3 grupos claros: Productos, Operaciones y Perfil.</li><li>Un único botón para abrir las operaciones.</li></ul></div>
+        <div class="mod"><h4>Botones grandes</h4><ul><li>Botones de ancho completo y menos opciones por pantalla.</li><li>El botón + se transforma en cerrar, para volver siempre al inicio.</li></ul></div>
+        <div class="mod"><h4>Sin contraseñas que olvidar</h4><ul><li>Acceso y confirmación con huella o Face ID, dentro de la app.</li><li>Menos riesgo de olvido y de fraude.</li></ul></div>
+        <div class="mod"><h4>Palabras de todos los días</h4><ul><li>“Destinatario” en lugar de “beneficiario”, el término que confundía en el tree testing.</li><li>Tono cercano, sin lenguaje técnico y con errores que dicen cómo seguir.</li></ul></div>
+        <div class="mod"><h4>Color con función</h4><ul><li>Un color de acento reservado para alertas y avisos importantes.</li><li>Tipografía Roboto e íconos de línea fáciles de reconocer.</li></ul></div>
+        <div class="mod"><h4>Lo conocido y ayuda</h4><ul><li>Patrones de Material Design 3, familiares por otras apps de Android.</li><li>Chat de ayuda en línea para despejar dudas sin ir al banco.</li></ul></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Resultado del segundo tree testing</h3>
+      <div class="cols">
+        <div class="card"><h4>Más éxito</h4><p>Mejoró el porcentaje de usuarios que completó la tarea.</p></div>
+        <div class="card"><h4>Menos vueltas</h4><p>Bajó mucho la exploración por caminos equivocados.</p></div>
+        <div class="card"><h4>Más rápido</h4><p>Mejoraron los tiempos para completar una transferencia.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Flujo de transferencias</h3>
+      <p style="color:var(--ink-2);max-width:780px">Del inicio al comprobante en pocos pasos y sin salir de la app: la confirmación es con huella, en lugar del token que obligaba a cambiar de pantalla.</p>
+      <figure><img src="img/nbch-transferencias.jpg" alt="NBCH: flujo de transferencias"><figcaption>Inicio con saldos, menú de operaciones, carga de datos, confirmación con huella, transferencia exitosa y comprobante para compartir.</figcaption></figure>
+    </div>
+
+    <div class="block">
+      <h3>Flujo de pago de servicios</h3>
+      <figure><img src="img/nbch-pagos.jpg" alt="NBCH: flujo de pago de servicios"><figcaption>Elegir la operación, buscar el servicio, cargar el código, confirmar con huella y ver el pago exitoso.</figcaption></figure>
+    </div>
+
+    <div class="block">
+      <h3>Librería de componentes</h3>
+      <div class="cols two" style="align-items:center">
+        <figure style="margin-top:0"><img src="img/nbch-componentes.jpg" alt="NBCH: componentes"></figure>
+        <div class="card"><h4>Un sistema pensado para leer y tocar fácil</h4><p>Botones con sus estados (activo, inactivo, presionado), campos de formulario, barras de navegación y acciones rápidas armados como componentes reutilizables en Figma, sobre la grilla de Material Design 3. Cada pantalla nueva se construye con las mismas piezas, y la experiencia se mantiene coherente y predecible.</p></div>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:26px"><a class="btn" href="https://docs.google.com/presentation/d/19zgcddZTH4s1FgY2pD4AdmSAPgoFOmHzHEfQCqFhBy4/preview" target="_blank" rel="noopener">Ver presentación del proyecto →</a><a class="btn alt" href="https://www.figma.com/proto/jvLkXuPVsFCNUmX7eBQk5Y/TP-Cursos?node-id=2-43161&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=2003%3A16361&amp;show-proto-sidebar=1" target="_blank" rel="noopener">Ver en Figma →</a></div>
+  </div>
+</section>
+
+<!-- MAS PROYECTOS -->
+<section class="case" id="mas-proyectos">
+  <div class="wrap">
+    <div class="eyebrow">Proyectos de formación</div>
+    <h2 style="font-size:clamp(30px,4vw,42px);margin-top:10px">Más proyectos</h2>
+    <p class="sub" style="color:var(--ink-2);max-width:760px;margin-top:10px">Trabajos completos de mi formación en UX/UI, con todo el proceso documentado en cada presentación.</p>
+    <div class="more">
+      <article class="pcard">
+        <img src="img/mp-zerowaste.jpg" alt="Zero Waste: portada de la presentación">
+        <div class="body">
+          <span class="tagline">Codo a Codo · 2022 · Impacto ambiental</span>
+          <h4>Zero Waste</h4>
+          <p>App para reducir el desperdicio de alimentos: conecta a las personas con productos próximos a vencer de supermercados cercanos, con descuentos. Proyecto en dupla, de la investigación al prototipo.</p>
+          <div class="btns"><a class="btn" href="https://docs.google.com/presentation/d/1_3ko3f8JwpFIHdEjb9E8BvY46pES-kSwVjz56-bilzQ/preview" target="_blank" rel="noopener">Ver presentación →</a><a class="btn alt" href="https://www.figma.com/proto/jvLkXuPVsFCNUmX7eBQk5Y/TP-Cursos?node-id=1-24965&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=1%3A2&amp;starting-point-node-id=1%3A24986" target="_blank" rel="noopener">Ver en Figma →</a></div>
+        </div>
+      </article>
+      <article class="pcard">
+        <img src="img/mp-dial.jpg" alt="Dial: portada de la presentación">
+        <div class="body">
+          <span class="tagline">Coderhouse · UX/UI · 2022</span>
+          <h4>Dial · alquileres</h4>
+          <p>App para buscar alquileres con información clara y filtrada. Proceso con Design Thinking: user persona, benchmarking, user flow, arquitectura, pruebas de usabilidad y prototipo en Figma.</p>
+          <div class="btns"><a class="btn" href="https://docs.google.com/presentation/d/1-SYMX7AxoFqSIclioVYvdXeh651xfiE75o8jlQVSoWo/preview" target="_blank" rel="noopener">Ver presentación →</a><a class="btn alt" href="https://www.figma.com/proto/jvLkXuPVsFCNUmX7eBQk5Y/TP-Cursos?node-id=1-543&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A580&amp;show-proto-sidebar=1" target="_blank" rel="noopener">Ver en Figma →</a></div>
+        </div>
+      </article>
+      <article class="pcard">
+        <img src="img/mp-andreani.jpg" alt="Design System para Andreani: portada">
+        <div class="body">
+          <span class="tagline">Coderhouse · UI · 2023</span>
+          <h4>Design System · Andreani</h4>
+          <p>Ejercicio de Design System sobre una marca real de logística: análisis de la marca, paleta, tipografía, componentes y guía de estilos.</p>
+          <div class="btns"><a class="btn" href="https://docs.google.com/presentation/d/1WMy9P-aVp6K_0YwiygPXrdavrwDxm96vnDQRoblRwdI/preview" target="_blank" rel="noopener">Ver presentación →</a><a class="btn alt" href="https://www.figma.com/proto/jvLkXuPVsFCNUmX7eBQk5Y/TP-Cursos?node-id=1-37387&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=2003%3A16361" target="_blank" rel="noopener">Ver en Figma →</a></div>
+        </div>
+      </article>
+      <article class="pcard">
+        <img src="img/mp-surprise.jpg" alt="SURPRISE: portada del caso de UX Writing">
+        <div class="body">
+          <span class="tagline">Coderhouse · UX Writing · 2023–2024</span>
+          <h4>SURPRISE · UX Writing</h4>
+          <p>Plataforma de regalos que propone conocer al destinatario con un cuestionario conversacional. Definí la voz y el tono (cercana, pero no invasiva; entusiasta, pero no imprudente), los mapeé en cada paso del recorrido, escribí el diálogo del chat, analicé el tono de Fanbag, Bigbox y Findder, y armé tres user personas.</p>
+          <div class="btns"><a class="btn alt" href="https://www.figma.com/proto/jvLkXuPVsFCNUmX7eBQk5Y/TP-Cursos?node-id=2-41592&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=2003%3A16361&amp;show-proto-sidebar=1" target="_blank" rel="noopener">Ver en Figma →</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer id="contacto">
+  <div class="wrap">
+    <h2>Formación y método</h2>
+    <div class="cols">
+      <div class="card"><h4>Codo a Codo 4.0 · Diseño UX-UI</h4><p>Gobierno de la Ciudad de Buenos Aires · 208 h · 2022</p></div>
+      <div class="card"><h4>UX/UI, UX/UI Avanzado y UX Writing</h4><p>Coderhouse · 2022–2024 · Prácticas de pruebas A/B y construcción de Design System</p></div>
+      <div class="card"><h4>Scrum Grand Master</h4><p>UTN FRBA · Sprints, Kanban y trabajo con equipos de desarrollo</p></div>
+    </div>
+    <p class="contact" style="margin-top:36px">geraldine.h13@gmail.com · +54 9 362 461-4259 · <a href="https://www.linkedin.com/in/geraldine-hor%C3%B1achek-a61420151/">LinkedIn</a> · <a href="../#formacion">Formación completa</a> · <a href="../arquitectura/">Arquitectura</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});})();
+(function(){
+  var h=document.querySelector('.hero h1');
+  if(h){var parts=h.innerHTML.split(/<br\s*\/?>/i);h.innerHTML=parts.map(function(p,i){return '<span class="ln"><span style="transition-delay:'+(0.15+i*0.18)+'s">'+p+'</span></span>'}).join('');requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add('in')})})}
+  var sel='.case-head,.block,.index a,.pcard,.callout,footer h2,footer .card,figure';
+  var els=document.querySelectorAll(sel);
+  els.forEach(function(e,i){e.classList.add('rv');if(e.matches('.index a,.pcard,footer .card'))e.style.transitionDelay=((i%3)*0.12)+'s'});
+  document.querySelectorAll('.case-head h2').forEach(function(t){t.innerHTML='<span class="ln"><span>'+t.innerHTML+'</span></span>'});
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
