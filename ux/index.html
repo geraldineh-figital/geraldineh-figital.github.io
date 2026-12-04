@@ -60,11 +60,12 @@ header.hero::before{content:"";position:absolute;inset:0;background:linear-gradi
 @keyframes loop{to{transform:translateX(-50%)}}
 
 /* índice de casos: bloques de color */
-.index{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:64px 0 56px}
+.index{display:grid;grid-template-columns:repeat(2,1fr);gap:0;padding:64px 0 56px}
 .index a{position:relative;display:block;padding:34px 30px 38px;text-decoration:none;color:var(--ink);min-height:250px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1)}
 .index a:nth-child(1){background:var(--ter);color:var(--cre)}
 .index a:nth-child(2){background:var(--ocr)}
-.index a:nth-child(3){background:var(--ver);color:var(--cre)}
+.index a:nth-child(3){background:var(--ros)}
+.index a:nth-child(4){background:var(--ver);color:var(--cre)}
 .index a::after{content:"";position:absolute;right:-50px;bottom:-50px;width:150px;height:150px;border-radius:50%;background:rgba(246,230,200,.25);transition:transform .5s}
 .index a:hover{transform:translateY(-8px)}
 .index a:hover::after{transform:scale(1.4)}
@@ -156,6 +157,17 @@ footer .contact a{color:var(--cre);font-weight:700}
   .hero .wrap>*,.hero .tags{max-width:100%}
   .callout ul{max-width:100%}
 }
+
+/* caso tablero: demo navegable */
+.demo{border:2px solid var(--ink);background:#fff;box-shadow:12px 12px 0 var(--ros);margin-top:26px}
+.demo .bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:2px solid var(--ink);background:var(--cre);font-size:14px}
+.demo .bar i{width:11px;height:11px;border-radius:50%;background:var(--ink);opacity:.25}
+.demo .bar span{margin-left:8px;color:var(--ink-2)}
+.demo .bar a{margin-left:auto;font-weight:600}
+.demo iframe{display:block;width:100%;height:720px;border:0}
+.ai-note{display:flex;gap:18px;align-items:flex-start;border-left:6px solid var(--ocr);background:var(--card);padding:20px 24px;margin-top:26px;font-size:16px;color:var(--ink-2)}
+.ai-note b{color:var(--ink)}
+@media(max-width:820px){.demo iframe{height:640px}}
 </style>
 </head>
 <body>
@@ -202,7 +214,8 @@ footer .contact a{color:var(--cre);font-weight:700}
   <nav class="index">
     <a href="#servisoft"><span class="num">01</span><h3>Servisoft Algodón</h3><p>De software de escritorio a plataforma web: reestructuración del menú, dashboards por rol y sitio institucional.</p></a>
     <a href="#bybikes"><span class="num">02</span><h3>By Bikes</h3><p>E-commerce de bicicletas y accesorios: identidad, catálogo y migración de Shopify a Tiendanube.</p></a>
-    <a href="#nbch"><span class="num">03</span><h3>NBCH · app para jubilados</h3><p>Proyecto de formación: accesibilidad para personas mayores en la app del banco que paga los haberes previsionales del Chaco.</p></a>
+    <a href="#tablero"><span class="num">03</span><h3>Tablero de trámites</h3><p>Producto interno para un estudio de arquitectura: expedientes, pendientes, fechas y pagos en un solo lugar, para que cualquiera del equipo opere.</p></a>
+    <a href="#nbch"><span class="num">04</span><h3>NBCH · app para jubilados</h3><p>Proyecto de formación: accesibilidad para personas mayores en la app del banco que paga los haberes previsionales del Chaco.</p></a>
   </nav>
   <p style="margin:-24px 0 40px;font-size:15px"><a href="#mas-proyectos">Ver más proyectos de formación →</a></p>
 </div>
@@ -341,12 +354,72 @@ footer .contact a{color:var(--cre);font-weight:700}
 </section>
 
 
+<!-- CASO 3 · TABLERO -->
+<section class="case" id="tablero">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <div class="eyebrow">Caso 03 · Producto interno</div>
+        <h2>Tablero de trámites</h2>
+        <p class="sub">Una herramienta para que cualquier persona del estudio sepa en qué está cada trámite, qué sigue y dónde está cada archivo, sin tener que preguntarle a nadie.</p>
+      </div>
+      <div class="meta">
+        <div><b>Rol</b>Diseño y desarrollo, de punta a punta</div>
+        <div><b>Año</b>2026</div>
+        <div><b>Herramientas</b>Claude (IA), HTML/JS, base de datos</div>
+        <div><b>Usuarios</b>Arquitectos, administración y dirección del estudio</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>El problema</h3>
+      <div class="cols">
+        <div class="card"><div class="big">×</div><h4>información repartida</h4><p>El estado de cada expediente vivía en la cabeza de quien lo llevaba, en planillas sueltas, mails y carpetas del servidor.</p></div>
+        <div class="card"><div class="big">?</div><h4>preguntas repetidas</h4><p>¿En qué está tal permiso? ¿Cuándo vence? ¿Le pagamos al calculista? Cada respuesta dependía de encontrar a la persona indicada.</p></div>
+        <div class="card"><div class="big">!</div><h4>vencimientos en riesgo</h4><p>Plazos municipales, prórrogas e inspecciones sin un lugar único donde verlos venir.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Qué resuelve cada módulo</h3>
+      <div class="ia">
+        <div class="mod"><h4>Tablero general</h4><ul><li>Estado de cada trámite con color</li><li>Próximo paso y próxima fecha</li><li>Avance de pendientes</li></ul></div>
+        <div class="mod"><h4>Ficha del proyecto</h4><ul><li>Diseñada como el rótulo de un plano</li><li>Pendientes tildables por grupo</li><li>Expedientes y organismos</li></ul></div>
+        <div class="mod"><h4>Línea de tiempo</h4><ul><li>Todas las fechas en un recorrido</li><li>Vencimientos marcados en rojo</li><li>La línea de hoy siempre visible</li></ul></div>
+        <div class="mod"><h4>Asesores y pagos</h4><ul><li>Presupuesto y certificaciones</li><li>Qué se pagó y qué falta</li></ul></div>
+        <div class="mod"><h4>Rutas en el servidor</h4><ul><li>Dónde está cada carpeta</li><li>Un botón copia la ruta</li></ul></div>
+        <div class="mod"><h4>Consultas y asistente</h4><ul><li>Preguntas al equipo con respuesta</li><li>Preguntas al tablero con respuesta automática</li><li>Claves en una bóveda cifrada</li></ul></div>
+      </div>
+      <div class="callout">
+        <h4>Decisiones de diseño</h4>
+        <ul class="clean">
+          <li>El próximo paso siempre a la vista: si nadie lo escribe, el tablero muestra el primer pendiente sin resolver.</li>
+          <li>Cuatro estados con color propio (en curso, esperando a terceros, trabado, listo) para leer el estado del estudio de un vistazo.</li>
+          <li>La ficha imita el rótulo de un plano: un lenguaje que cualquier arquitecto reconoce sin explicación.</li>
+          <li>Un aviso cuando un próximo paso lleva semanas sin revisarse, para que la información no quede vieja.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Probalo</h3>
+      <p style="color:var(--ink-2);max-width:760px">Esta es una copia navegable con proyectos, montos y fechas inventados. Abrí una fila del tablero, tildá pendientes, recorré la línea de tiempo y hacele una pregunta al asistente. Los cambios no se guardan.</p>
+      <div class="demo">
+        <div class="bar"><i></i><i></i><i></i><span>Seguimiento de trámites · demo</span><a href="demo-tramites/" target="_blank" rel="noopener">Abrir en pantalla completa</a></div>
+        <iframe src="demo-tramites/" title="Demo navegable del tablero de trámites" loading="lazy"></iframe>
+      </div>
+      <div class="ai-note"><p><b>Hecho con IA.</b> Diseñé el tablero y lo construí conversando con Claude: yo definía qué necesitaba el estudio, cómo se tenía que ver y cómo se tenía que comportar, y la IA escribía el código. Lo probábamos con casos reales y lo ajustábamos hasta que funcionó para el día a día del equipo.</p></div>
+    </div>
+  </div>
+</section>
+
+
 <!-- CASO 3 -->
 <section class="case" id="nbch">
   <div class="wrap">
     <div class="case-head">
       <div>
-        <div class="eyebrow">Caso 03 · Fintech · Accesibilidad para personas mayores · Proyecto de formación</div>
+        <div class="eyebrow">Caso 04 · Fintech · Accesibilidad para personas mayores · Proyecto de formación</div>
         <h2>NBCH · una app bancaria para jubilados</h2>
         <p class="sub">El Nuevo Banco del Chaco paga los haberes de todos los activos y pasivos del Estado provincial: buena parte de sus usuarios son jubilados y pensionados. Rediseñé su app para que una persona mayor pueda transferir y pagar sin ir a la sucursal ni pedirle ayuda a nadie.</p>
       </div>
