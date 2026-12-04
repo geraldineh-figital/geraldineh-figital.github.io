@@ -223,7 +223,7 @@ footer{padding:50px 0 34px;text-align:center;color:var(--muted);font-size:17px;f
     <div class="t-main">
       <h1>Entrada al reino</h1>
       <dl>
-        <dt>Día</dt><dd>Domingo 13 de diciembre</dd>
+        <dt>Día</dt><dd>Diciembre</dd>
         <dt>Hora</dt><dd>Al mediodía</dd>
         <dt>Lugar</dt><dd>Un lugar secreto del reino</dd>
       </dl>
@@ -323,7 +323,7 @@ footer{padding:50px 0 34px;text-align:center;color:var(--muted);font-size:17px;f
     <div class="done" id="done" hidden>
       <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5z" fill="#E9C46A"/></svg>
       <h3>¡Ya estás en el reino!</h3>
-      <p id="doneText">Tu lugar está confirmado. Nos vemos el domingo 13 de diciembre.</p>
+      <p id="doneText">Tu lugar está confirmado. Nos vemos en diciembre.</p>
       <button class="btn alt" id="again" type="button">Confirmar a otra persona</button>
     </div>
   </section>
@@ -577,7 +577,7 @@ $("send").onclick=async()=>{
     const j=await r.json();
     if(!j.ok)throw new Error(j.error||"error");
     $("rsvpBox").hidden=true;$("done").hidden=false;
-    $("doneText").textContent=`${nombre}, tu lugar está confirmado. Nos vemos el domingo 13 de diciembre al mediodía.`;
+    $("doneText").textContent=`${nombre}, tu lugar está confirmado. Nos vemos en diciembre.`;
     $("done").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
     loadGallery();
   }catch(e){msg.textContent="No se pudo enviar. Revisá tu conexión y probá de nuevo.";}
@@ -649,7 +649,7 @@ draw();
       <div><b id="cdD">--</b><span>días</span></div><div><b id="cdH">--</b><span>horas</span></div><div><b id="cdM">--</b><span>min</span></div><div><b id="cdS">--</b><span>seg</span></div>
     </div>
     <ul class="pop-info">
-      <li>📅 <b>Domingo 13 de diciembre</b>, al mediodía</li>
+      <li>📅 <b>Diciembre</b></li>
       <li>📍 <b>Un lugar secreto del reino</b></li>
       <li>🍽️ Banquete, brindis y mil abrazos pendientes</li>
     </ul>
@@ -761,5 +761,6 @@ const sendB=document.getElementById("send");if(sendB)sendB.addEventListener("cli
 const cv=document.getElementById("cv");let st=null;if(cv)cv.addEventListener("pointerdown",()=>{fada.classList.add("shy");pauseUntil=Date.now()+20000;clearTimeout(st);st=setTimeout(()=>fada.classList.remove("shy"),3500);});
 })();
 </script>
+<script>(function(){var e=document.getElementById("cdD");if(e&&e.parentElement&&e.parentElement.parentElement)e.parentElement.parentElement.style.display="none";})();</script>
 </body>
 </html>
