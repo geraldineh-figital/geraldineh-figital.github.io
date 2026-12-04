@@ -93,12 +93,22 @@
   .world{padding:70px 22px 76px}
   .gal{grid-template-columns:1fr 1fr}
 }
+
+/* motion sutil de la portada: los planetas flotan y el lente figital respira */
+.pA{animation:inA 1.5s cubic-bezier(.2,.9,.3,1) both,flotaA 9s ease-in-out 1.6s infinite alternate}
+.pB{animation:inB 1.5s cubic-bezier(.2,.9,.3,1) both,flotaB 11s ease-in-out 1.6s infinite alternate}
+@keyframes flotaA{from{transform:translate(0,0)}to{transform:translate(-3px,-6px)}}
+@keyframes flotaB{from{transform:translate(0,0)}to{transform:translate(3px,5px)}}
+.lens{animation:lensIn 1s cubic-bezier(.2,.9,.3,1) 1.2s both,respira 6s ease-in-out 2.4s infinite alternate}
+@keyframes respira{from{transform:scale(1)}to{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.pA,.pB,.lens,.luz,.cursor{animation:none!important}}
 </style>
 <meta property="og:image" content="https://geraldineh-figital.github.io/og-portada.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://geraldineh-figital.github.io/og-portada.jpg">
+<link rel="stylesheet" href="assets/motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -338,5 +348,6 @@
   });
 })();
 </script>
+<script src="assets/motion.js" data-sel=".figital .intro > *,.tri > div,.world,.fgroup,footer.site h2" data-stagger=".tri,.worlds,.fgrid"></script>
 </body>
 </html>
