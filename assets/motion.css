@@ -1,0 +1,17 @@
+/* motion compartido: aparición al scroll y títulos que entran por línea */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.9,.3,1),transform .9s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.9,.3,1)}
+.in .ln>span,.ln.in>span{transform:none}
+/* arquitectura: el título se subraya como una línea de plano, el planeta gira muy lento */
+.ahero h1::after{content:"";display:block;height:3px;width:min(220px,40%);background:var(--ocre);margin-top:14px;transform-origin:left;transform:scaleX(0);animation:traza 1.3s cubic-bezier(.2,.9,.3,1) .7s forwards}
+@keyframes traza{to{transform:scaleX(1)}}
+.ahero .planet{animation:gira-lento 120s linear infinite}
+@keyframes gira-lento{to{transform:rotate(360deg)}}
+/* experiencias: las fotos del álbum y del viaje se acercan apenas */
+@media(hover:hover){.album img,.trip img,.art img{transition:transform .6s cubic-bezier(.2,.9,.3,1)}.album img:hover,.trip img:hover,.art img:hover{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}.ln>span{transform:none}.ahero h1::after{transform:none}
+}
